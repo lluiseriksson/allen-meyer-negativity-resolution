@@ -40,7 +40,8 @@ jobs:
           forbidden = re.compile(r"\b(sorry|admit|native_decide)\b")
           bad = []
           for p in pathlib.Path("lean").rglob("*.lean"):
-              for idx, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+              txt = re.sub(r"/-.*?-/", "", p.read_text(encoding="utf-8"), flags=re.DOTALL)
+              for idx, line in enumerate(txt.splitlines(), 1):
                   code = line.split("--", 1)[0]
                   if forbidden.search(code):
                       bad.append(f"{p}:{idx}: {line}")

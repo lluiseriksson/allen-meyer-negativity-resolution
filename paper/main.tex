@@ -1,0 +1,674 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Fswap}{\mathbb{F}}
+
+\title{\textbf{Disproof of the Allen-Meyer Achievable-Negativity Conjecture in All Dimensions $D \ge 3$ and Exact Asymptotics of Generalized-$W$ Monogamy}}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Allen and Meyer [\emph{Phys.\ Rev.\ Lett.}\ \textbf{118}, 080402 (2017)] derived the exact polynomial boundary of the achievable set of squared entanglement negativities $(\Ncal_{A|C}^2, \Ncal_{A|B}^2, \Ncal_{A|BC}^2)$ for pure three-qubit states in $\mathbb{C}^2 \otimes \mathbb{C}^2 \otimes \mathbb{C}^2$, and conjectured for every higher local dimension $D \ge 3$ that (i) the symmetric four-parameter generalized-$W$ family $\ket{\Psi_{\mathrm{AM}}(d,a,b,c)} = d\ket{000} + \sum_{j=1}^{D-1}(a\ket{j0j} + b\ket{jj0} + c\ket{jjj})$ exhausts the entire achievable set of negativity triples in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$, and (ii) in the large-dimension limit the monogamy constraint simplifies to linear monogamy $\Ncal_{A|BC} \ge \Ncal_{A|B} + \Ncal_{A|C}$ up to $O(1/D)$ corrections. We resolve both conjectures across all dimensions. First, we establish a complete algebraic characterization of the Allen-Meyer region $\Rcal_{\mathrm{AM}}(D)$ for all $D \ge 2$, proving rigorously that its outer boundary is attained exclusively at $c = 0$ on the upper branch $d \ge 1/\sqrt{D}$ and possesses a strictly finite boundary slope $S_{\mathrm{AM}}(D, N_0) = (D - 2 + 2 d_0^2/s_0)/(D - 1 + d_0/\sqrt{s_0})$ at every interior slice $N_0 = \Ncal_{A|BC} \in (0, D-1)$. Second, we unconditionally disprove the achievable-set conjecture in every dimension $D \ge 3$ via an explicit two-block four-parameter pure-state family in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$ whose partial transposes decompose orthogonally into exact $1 \times 1$ and $2 \times 2$ blocks: on every slice $N_0 \in (0, D-2]$ this family exhibits an infinite boundary slope and an unbounded multiplicative violation $\Ncal_{A|C} / \Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; N_0) \to +\infty$, while a balanced block split sustains a dimension-persistent $\Theta(1)$ absolute violation certified above $0.0036$ across $D \in \{3,4,5,6,10,20,50,100\}$. Third, we derive the exact quadratic-form spectral law for the boundary slope on the full $(2D-1)$-parameter generalized-$W$ class and certify strict symmetry-breaking violations extending into the upper interval $N_0 > D - 2$ for $D \in \{3,4,5,10\}$. Fourth, we refute the conjectured $O(1/D)$ linear-monogamy error scaling even inside the Allen-Meyer family itself: along the boundary layer $d = 1/\sqrt{2}$ with macroscopic entanglement $\Ncal_{A|BC} = (D-2)/2 + \sqrt{D-1}$, the exact excess satisfies $\Ncal_{A|B} + \Ncal_{A|C} - \Ncal_{A|BC} = (\sqrt{2}-1)\sqrt{D-1} - 1/2 + O(D^{-1/2})$, giving a normalized error of $\Theta(D^{-1/2})$ rather than $O(1/D)$. Conversely, across the entire $(2D-1)$-parameter asymmetric generalized-$W$ class we prove the sharp matching upper bound $\Ncal_{A|B} + \Ncal_{A|C} \le \Ncal_{A|BC} + (\sqrt{2}-1)\sqrt{D-1}$ and the universal strict ceiling $\Ncal_{A|B} + \Ncal_{A|C} < D - 7/8$ for all $D \ge 2$ (asymptotically tight as $D \to \infty$). Finally, we establish a sharp dimension-dependence dichotomy: canonical purifications of $D \times D$ isotropic states in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$ have exact closed-form negativities with $\Ncal_{A|BC} = D - 1$ whose pairwise sum strictly exceeds the Allen-Meyer $2 \times 2 \times 2$ global ceiling at $D = 2$ ($(3\sqrt{3}-1)/4 > (8\sqrt{2}-4)/7$) and strictly exceeds the universal generalized-$W$ ceiling $D - 7/8$ for all $D \ge 11$, converging to $(D-1) + 2/\sqrt{3} - 1$. All algebraic identities and rational-interval certificates are independently checked by a zero-float Python verifier, 60-digit \texttt{mpmath} and dense-matrix cross-checks, and a pure-\texttt{Init} Lean~4.36.0 formalization.
+\end{abstract}
+
+\section{Introduction}
+
+Monogamy of entanglement expresses the fundamental quantum mechanical obstruction against freely sharing bipartite entanglement among multiple parties. For three qubits, Coffman, Kundu, and Wootters~\cite{CKW00} proved the quadratic monogamy inequality $\mathcal{C}_{A|BC}^2 \ge \mathcal{C}_{A|B}^2 + \mathcal{C}_{A|C}^2$ for the concurrence $\mathcal{C}$, extended to arbitrary $N$-qubit systems by Osborne and Verstraete~\cite{OV06}. Beyond qubits, however, the concurrence fails monogamy already for three qutrits~\cite{Ou07,KDS09}. Entanglement negativity~\cite{VW02}, defined for a bipartite state $\rho_{AB}$ on $\Hcal_A \otimes \Hcal_B$ in the normalization of Allen and Meyer~\cite{AM17} by
+\begin{equation}\label{eq:neg-def}
+\Ncal_{A|B} = \Ncal(\rho_{AB}) := \|\rho_{AB}^{T_A}\|_1 - 1 = 2 \sum_{\lambda < 0} |\lambda(\rho_{AB}^{T_A})|,
+\end{equation}
+provides a directly computable measure satisfying $0 \le \Ncal_{A|B} \le \min(d_A, d_B) - 1$, taking the value $\Ncal(\ketbra{\Phi_D^+}{\Phi_D^+}) = D - 1$ on the maximally entangled state $\ket{\Phi_D^+} = D^{-1/2}\sum_{j=0}^{D-1}\ket{jj}$. For a pure tripartite state $\ket{\Psi} \in \Hcal_A \otimes \Hcal_B \otimes \Hcal_C$ having Schmidt coefficients $\{s_i\}_{i=0}^{r-1}$ across $A|BC$ ($\sum_i s_i^2 = 1$), the one-to-two negativity equals $\Ncal_{A|BC} = (\sum_{i=0}^{r-1} s_i)^2 - 1$.
+
+Ou and Fan~\cite{OF07} established the quadratic monogamy inequality $\Ncal_{A|B}^2 + \Ncal_{A|C}^2 \le \Ncal_{A|BC}^2$ for three qubits, He and Vidal~\cite{HV15} conjectured its validity for arbitrary finite local dimensions $(d_A, d_B, d_C)$, and Lyu~\cite{Lyu26} recently proved this dimension-independent He-Vidal inequality in full generality via a copositive witness matrix construction. While the He-Vidal inequality gives the sharp dimension-independent quadratic bound (and hence the sharp universal linear ratio $\Ncal_{A|B} + \Ncal_{A|C} \le \sqrt{2}\,\Ncal_{A|BC}$), it does not determine the exact boundary of achievable negativity triples $(\Ncal_{A|C}, \Ncal_{A|B}, \Ncal_{A|BC})$ in fixed dimensions $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$.
+
+In a landmark Letter, Allen and Meyer~\cite{AM17} completely solved the achievable-set problem for three qubits ($D = 2$) using the Acin canonical form~\cite{Acin00}, Rana's bound on negative partial-transpose eigenvalues~\cite{Rana13}, and Grobner basis elimination, obtaining an explicit degree-6 polynomial surface bounding all achievable triples $(\Ncal_{A|C}^2, \Ncal_{A|B}^2, \Ncal_{A|BC}^2)$ in $\mathbb{C}^2 \otimes \mathbb{C}^2 \otimes \mathbb{C}^2$, saturated precisely by the three-qubit $W$-class states $d\ket{000} + a\ket{101} + b\ket{110}$. Extending this ansatz symmetrically to arbitrary local dimension $D \ge 3$, Allen and Meyer introduced the four-parameter family
+\begin{equation}\label{eq:am-family}
+\ket{\Psi_{\mathrm{AM}}(d,a,b,c)} = d\ket{000} + \sum_{j=1}^{D-1}\bigl(a\ket{j0j} + b\ket{jj0} + c\ket{jjj}\bigr),
+\end{equation}
+with real parameters $a,b,c,d \ge 0$ satisfying $d^2 + (D-1)(a^2 + b^2 + c^2) = 1$, and posed two central conjectures for all $D > 2$:
+\begin{enumerate}
+\item \textbf{Achievable-Set Conjecture~\cite{AM17}:} The set $\Rcal_{\mathrm{AM}}(D)$ of negativity triples attained by the family~\eqref{eq:am-family} is the \emph{entire} achievable set of triples $(\Ncal_{A|C}^2, \Ncal_{A|B}^2, \Ncal_{A|BC}^2)$ over all pure states in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$.
+\item \textbf{Asymptotic Linear Monogamy Conjecture~\cite{AM17}:} In the large-dimension limit $D \to \infty$, negativity can be distributed at most linearly, with the tightest constraint simplifying to $\Ncal_{A|BC} \ge \Ncal_{A|B} + \Ncal_{A|C}$ up to $O(1/D)$ corrections.
+\end{enumerate}
+
+Despite extensive citations in the multipartite entanglement literature (including~\cite{Lyu26}), both the $D \ge 3$ achievable-set conjecture and the exact large-$D$ error rate of the Allen-Meyer framework remained unresolved. In this work we settle the structural geometry of both conjectures across all dimensions $D \ge 2$ through five interlocking theorems proved by elementary, self-contained algebraic and spectral arguments.
+
+\subsection{Summary of Main Results}
+
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:am-region} (Exact Characterization of $\Rcal_{\mathrm{AM}}(D)$, All $D \ge 2$):} For every $D \ge 2$ and every slice $N_0 = \Ncal_{A|BC} \in [0, D-1]$, the outer boundary of $\Rcal_{\mathrm{AM}}(D)$ is attained exclusively at $c = 0$ on the upper branch $d \ge 1/\sqrt{D}$. The proof combines a three-line diagonal-dominance identity on the $3 \times 3$ partial-transpose cubic for the upper branch with an exact positive polynomial certificate proving $\Ncal_{A|B} + \Ncal_{A|C} \le N_0$ across the entire lower branch $d \le 1/\sqrt{D}$ for all $c \ge 0$. Consequently, the Allen-Meyer outer curve $\Ncal_{A|C}^{\mathrm{AM}}(x; N_0)$ has an exact, strictly finite left-hand boundary slope $S_{\mathrm{AM}}(D, N_0) \in (1, \infty)$ at $x \uparrow N_0$ for every $N_0 \in (0, D-1)$.
+
+\item \textbf{Theorem~\ref{thm:disproof} (Unconditional All-$D \ge 3$ Disproof of Conjecture~1):} Breaking the $S_{D-1}$ mode symmetry of~\eqref{eq:am-family} via the explicit two-block pure-state family $\ket{\Psi_{D,k,m}(d,b,\beta,\alpha)} \in \mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$ ($k + m = D - 1$, $k, m \ge 1$), whose partial transposes decompose orthogonally into $1 \times 1$ and $2 \times 2$ blocks, yields exact closed-form negativities. For every $D \ge 3$ and every slice $N_0 \in (0, D-2]$ (a fraction $(D-2)/(D-1) \to 1$ of all slices), taking $k = D-2, m = 1$ with $\alpha = \beta^2/5 \to 0^+$ drives both the boundary slope $\Ncal_{A|C}/(N_0 - \Ncal_{A|B})$ and the multiplicative violation ratio $\Ncal_{A|C}/\Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; N_0)$ to $+\infty$. Moreover, a balanced split sustains a dimension-persistent $\Theta(1)$ absolute violation certified above $0.0036$ across $D \in \{3, 4, 5, 6, 10, 20, 50, 100\}$.
+
+\item \textbf{Theorem~\ref{thm:phase-transition} (Asymmetric Spectral Slope Law and Upper-Regime Phase Transition):} On the full $(2D-1)$-parameter generalized-$W$ class $\ket{\Psi(d,\mathbf{a},\mathbf{b})} = d\ket{000} + \sum_{j=1}^{D-1}(a_j\ket{j0j} + b_j\ket{jj0})$, we derive the exact spectral formula for the maximum boundary slope $S_{\max}(d, \mathbf{b})$ as the principal eigenvalue of a rank-one-plus-diagonal matrix, and certify strict symmetry-breaking violations extending into the upper interval $N_0 > D - 2$ for $D \in \{3, 4, 5, 10\}$.
+
+\item \textbf{Theorem~\ref{thm:asymptotics} (Refutation of $O(1/D)$ Rate and Sharp Generalized-$W$ Linear Monogamy, All $D \ge 2$):} Along the boundary layer $d = 1/\sqrt{2}$ inside the Allen-Meyer family, macroscopic entanglement $\Ncal_{A|BC} = (D-2)/2 + \sqrt{D-1}$ coexists with exact excess $\Ncal_{A|B} + \Ncal_{A|C} - \Ncal_{A|BC} = (\sqrt{2}-1)\sqrt{D-1} - 1/2 + O(D^{-1/2})$, refuting the $O(1/D)$ error scaling (which holds only along the fixed-bulk scaling $d = O(D^{-1/2})$) in favor of $\Theta(D^{-1/2})$. Conversely, across the entire $(2D-1)$-parameter asymmetric generalized-$W$ class we prove the sharp matching upper bound $\Ncal_{A|B} + \Ncal_{A|C} \le \Ncal_{A|BC} + (\sqrt{2}-1)\sqrt{D-1}$ and the strict universal ceiling $\Ncal_{A|B} + \Ncal_{A|C} < D - 7/8$ for all $D \ge 2$ (asymptotically tight as $D \to \infty$), proved via a negative quadratic discriminant for $t_j \le d$ and an explicit three-square sum-of-squares certificate for $t_j > d$.
+
+\item \textbf{Theorem~\ref{thm:isotropic} (Dimension-Dependence Dichotomy in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$, All $D \ge 2$):} Canonical purifications $\ket{\Psi_{\mathrm{iso}}(D, F)} \in \mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$ of $D \times D$ isotropic states satisfy $\Ncal_{A|BC} = D - 1$ and admit an exact three-term operator decomposition for $\rho_{AC}^{T_A}$, giving an exact closed-form negativity. At $D = 2$, this yields $\max_F(\Ncal_{A|B} + \Ncal_{A|C}) = (3\sqrt{3}-1)/4 \approx 1.049038$, strictly exceeding both the $2 \times 2 \times 2$ maximally entangled slice bound $1$ and the $2 \times 2 \times 2$ global ceiling $(8\sqrt{2}-4)/7 \approx 1.044815$. For all $D \ge 2$, the isotropic sum strictly beats the Allen-Meyer global maximum and surpasses the universal generalized-$W$ ceiling $D - 7/8$ for all $D \ge 11$, converging to $(D-1) + 2/\sqrt{3} - 1 \approx (D-1) + 0.154701$.
+\end{itemize}
+
+\section{Exact Characterization of the Allen-Meyer Region \texorpdfstring{$\Rcal_{\mathrm{AM}}(D)$}{R\_AM(D)}}
+
+For $D \ge 2$ and real parameters $a, b, c, d \ge 0$ with $s := a^2 + b^2 + c^2$ and $d^2 + (D-1)s = 1$, Allen and Meyer~\cite{AM17} showed that the state~\eqref{eq:am-family} has $\rho_A = \operatorname{diag}(d^2, s, \dots, s)$, hence
+\begin{equation}\label{eq:am-nABC}
+\Ncal_{A|BC}^{\mathrm{AM}}(D, s) = \bigl(d + (D-1)\sqrt{s}\bigr)^2 - 1 = (D-1)(D-2)s + 2(D-1)d\sqrt{s},
+\end{equation}
+while $\rho_{A|C}^{T_A}$ block-diagonalizes orthogonally into $(d^2)$, $\frac{1}{2}(D-1)(D-2)$ identical $2 \times 2$ blocks $\begin{psmallmatrix} 0 & a^2 \\ a^2 & 0 \end{psmallmatrix}$, and $(D-1)$ identical $3 \times 3$ blocks
+\begin{equation}\label{eq:B3}
+B_3(a,b,c,d) = \begin{pmatrix} 0 & a d & 0 \\ a d & b^2 & b c \\ 0 & b c & a^2 + c^2 \end{pmatrix},
+\end{equation}
+with $\rho_{A|B}^{T_A}$ obtained by exchanging $a \leftrightarrow b$. Setting $x := a^2$, $y := b^2$, $c_2 := c^2$ ($x + y + c_2 = s$), the characteristic polynomial of $B_3$ evaluated at $-\mu$ ($\mu \ge 0$) is $-q(\mu)$, where
+\begin{equation}\label{eq:cubic-q}
+q(\mu; x, y, c_2, d^2) := \mu^3 + s\mu^2 + x(y - d^2)\mu - x d^2 (x + c_2).
+\end{equation}
+When $x > 0$ and $d^2 > 0$, we have $q(0) = -x d^2(x+c_2) < 0$, $\lim_{\mu \to +\infty} q(\mu) = +\infty$, and by Cauchy interlacing on the leading $2 \times 2$ submatrix $\begin{psmallmatrix} 0 & ad \\ ad & b^2 \end{psmallmatrix}$ (which has one positive and one negative eigenvalue) together with $\det(B_3) = -x d^2(x+c_2) < 0$, the matrix $B_3$ has a unique negative eigenvalue $-\mu_C(x, y, c_2, d^2) < 0$. Hence $\mu_C > 0$ is the unique positive root of $q(\cdot; x, y, c_2, d^2) = 0$, with $q'(\mu_C) > 0$, and
+\begin{equation}\label{eq:am-nAC-nAB}
+\Ncal_{A|C} = (D-1)(D-2)x + 2(D-1)\mu_C, \qquad \Ncal_{A|B} = (D-1)(D-2)y + 2(D-1)\mu_B,
+\end{equation}
+where $\mu_B = \mu_C(y, x, c_2, d^2)$ (and $\mu_C = 0$ if $x d^2 = 0$). When $c = 0$, $q(\mu) = (\mu + x)(\mu^2 + y\mu - x d^2)$ factors explicitly, giving
+\begin{equation}\label{eq:am-c0-closed}
+2\mu_C(x, y, 0, d^2) = \sqrt{y^2 + 4 x d^2} - y.
+\end{equation}
+
+On $s \in (0, 1/(D-1))$, the derivative of $\Ncal_{A|BC}^{\mathrm{AM}}(D, s)$ in~\eqref{eq:am-nABC} is
+\[
+\frac{d}{ds}\Ncal_{A|BC}^{\mathrm{AM}}(D, s) = (D-1)\left(D - 2 + \frac{1 - 2(D-1)s}{\sqrt{s(1-(D-1)s)}}\right).
+\]
+This derivative vanishes uniquely at $s = 1/D$ (where $d = 1/\sqrt{D}$ and $\Ncal_{A|BC}^{\mathrm{AM}} = D - 1$). Indeed, solving $(D-2)\sqrt{s(1-(D-1)s)} = 2(D-1)s - 1$ for $s \ge 1/(2(D-1))$ squares to $(D-1)(D s - 1)^2 = 0$, giving the unique stationary point $s = 1/D$. Thus $\Ncal_{A|BC}^{\mathrm{AM}}(D, s)$ increases strictly from $0$ to $D-1$ on the \emph{upper branch} $s \in [0, 1/D]$ (where $d^2 \ge s$), and decreases strictly from $D-1$ to $D-2$ on the \emph{lower branch} $s \in [1/D, 1/(D-1)]$ (where $d^2 \le s$).
+
+For each $N_0 \in [0, D-1]$, let $s_0 = s_0(D, N_0) \in [0, 1/D]$ denote the unique upper-branch solution to $\Ncal_{A|BC}^{\mathrm{AM}}(D, s_0) = N_0$, with $d_0 := \sqrt{1 - (D-1)s_0} \ge 1/\sqrt{D}$. Define the $c = 0$ upper-branch parametric curve for $f \in [0, 1]$ by
+\begin{equation}\label{eq:am-curve}
+\begin{aligned}
+x_{\mathrm{AM}}(f; D, N_0) &:= (D-1)(D-2) f s_0 + (D-1)\Bigl(\sqrt{(1-f)^2 s_0^2 + 4 f s_0 d_0^2} - (1-f)s_0\Bigr), \\
+y_{\mathrm{AM}}(f; D, N_0) &:= (D-1)(D-2)(1-f)s_0 + (D-1)\Bigl(\sqrt{f^2 s_0^2 + 4(1-f) s_0 d_0^2} - f s_0\Bigr).
+\end{aligned}
+\end{equation}
+On $[0, 1]$, the derivative of $\sqrt{(1-f)^2 s_0^2 + 4 f s_0 d_0^2} - (1-f)s_0$ with respect to $f$ is
+\[
+s_0 + \frac{2 s_0 d_0^2 - (1-f)s_0^2}{\sqrt{(1-f)^2 s_0^2 + 4 f s_0 d_0^2}} > 0
+\]
+because $d_0^2 \ge s_0 > 0$ implies $2 d_0^2 - (1-f)s_0 \ge (1+f)s_0 > 0$. Thus $f \mapsto x_{\mathrm{AM}}(f; D, N_0)$ is strictly increasing from $0$ to $N_0$ on $[0, 1]$ and $f \mapsto y_{\mathrm{AM}}(f; D, N_0)$ is strictly decreasing from $N_0$ to $0$, defining a single-valued strictly decreasing boundary function $\Ncal_{A|C}^{\mathrm{AM}}(x; N_0) := y_{\mathrm{AM}}(f(x); D, N_0)$ for $x \in [0, N_0]$.
+
+\begin{theorem}[Complete Exact Characterization of $\Rcal_{\mathrm{AM}}(D)$]\label{thm:am-region}
+Let $D \ge 2$ and let $N_0 \in [0, D-1]$.
+\begin{enumerate}
+\item[(a)] \textbf{Upper-branch $c=0$ dominance:} For any $(a,b,c,d)$ on the upper branch ($d^2 \ge s$) with $\Ncal_{A|BC} = N_0$ and $c > 0$, replacing $(a^2, b^2, c^2)$ by $(a^2 + c^2/2, b^2 + c^2/2, 0)$ preserves $\Ncal_{A|BC} = N_0$ while strictly increasing both $\Ncal_{A|C}$ and $\Ncal_{A|B}$ simultaneously (whenever $d > 0$).
+\item[(b)] \textbf{Lower-branch dominance for all $c \ge 0$:} Every point $(a,b,c,d)$ on the lower branch ($d^2 \le s$, arbitrary $c \ge 0$) satisfies $\Ncal_{A|C} + \Ncal_{A|B} \le N_0$, whereas every point on the $c = 0$ upper-branch curve~\eqref{eq:am-curve} satisfies $x_{\mathrm{AM}}(f; D, N_0) + y_{\mathrm{AM}}(f; D, N_0) \ge N_0$ for all $f \in [0, 1]$. Consequently, for every triple $(\Ncal_{A|C}, \Ncal_{A|B}, N_0) \in \Rcal_{\mathrm{AM}}(D)$,
+\begin{equation}\label{eq:am-outer-bound}
+\Ncal_{A|C} \le \Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; N_0).
+\end{equation}
+\item[(c)] \textbf{Exact finite boundary slope:} For every $D \ge 2$ and every $N_0 \in (0, D-1)$, the left-hand derivative of $\Ncal_{A|C}^{\mathrm{AM}}(x; N_0)$ at $x = N_0$ is finite and given in closed form by
+\begin{equation}\label{eq:am-slope}
+S_{\mathrm{AM}}(D, N_0) := \lim_{x \uparrow N_0} \frac{\Ncal_{A|C}^{\mathrm{AM}}(x; N_0)}{N_0 - x} = \frac{D - 2 + 2 d_0^2 / s_0}{D - 1 + d_0 / \sqrt{s_0}} \in (1, \infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Fix $s \in (0, 1/D]$ (so $d^2 = 1 - (D-1)s \ge s > 0$). Treat $q(\mu; x, y) = \mu^3 + s\mu^2 + x(y - d^2)\mu - x d^2(s - y)$ as a smooth function of $(x, y)$ on the triangle $\Delta_s = \{x \ge 0, y \ge 0, x + y \le s\}$, where $c_2 = s - x - y \ge 0$. Differentiating $q(\mu; x, y) = 0$ implicitly at any interior point $x > 0, c_2 > 0$ gives
+\[
+\frac{\partial q}{\partial x} = (y - d^2)\mu - d^2(s - y), \qquad \frac{\partial q}{\partial y} = x(\mu + d^2).
+\]
+Adding the directional derivatives along the diagonal ray $(x(t), y(t)) = (a^2 + t, b^2 + t)$ yields the exact algebraic identity (formalized in Lean~4 as \texttt{thm1a\_diagonal\_dominance\_eq})
+\begin{equation}\label{eq:diag-dom}
+-\frac{\partial q}{\partial x} - \frac{\partial q}{\partial y} = d^2 c_2 + (d^2 - x - y)\mu.
+\end{equation}
+Since $d^2 \ge s = x + y + c_2 > x + y$ whenever $c_2 > 0$, we have $d^2 c_2 > 0$ and $(d^2 - x - y)\mu \ge 0$, so $-\partial_x q - \partial_y q > 0$. Because $q'(\mu_C) > 0$, it follows that $\frac{d}{dt}\mu_C(a^2+t, b^2+t) = (-\partial_x q - \partial_y q)/q'(\mu_C) > 0$ for all $t \in (0, c^2/2)$ (and if $a^2 = 0$, $\mu_C = 0 < \mu_C(c^2/2, b^2 + c^2/2)$ immediately). Integrating over $t \in [0, c^2/2]$ shows that $\mu_C(a^2+c^2/2, b^2+c^2/2, 0, d^2) > \mu_C(a^2, b^2, c^2, d^2)$, while the linear term $(D-1)(D-2)x$ strictly increases as well. By symmetry under $a \leftrightarrow b$, $\Ncal_{A|B}$ strictly increases simultaneously.
+
+\emph{Part (b).} First suppose $(a, b, c, d)$ lies on the lower branch, so $d^2 \le s$. Set $x = a^2/s$, $y = b^2/s$, $z = c^2/s$ (so $x, y, z \ge 0$ and $x + y + z = 1$), $u := d/\sqrt{s} \in [0, 1]$, and $w := \mu / s$. Then $q(\mu)/s^3 = q_{\mathrm{sc}}(w) := w^3 + w^2 + x(y - u^2)w - x u^2 (x + z)$. Evaluating $q_{\mathrm{sc}}$ at $w_* := (x + z/2)u$ and substituting $y = 1 - x - z$ produces the exact identity (formalized over $\mathbb{Z}$ as \texttt{thm1b\_lower\_branch\_homog\_eq})
+\begin{equation}\label{eq:lower-sos}
+q_{\mathrm{sc}}\!\left(\Bigl(x + \frac{z}{2}\Bigr)u\right) = \frac{u^2 z^2}{4}\Bigl(1 + u\Bigl(x + \frac{z}{2}\Bigr)\Bigr) + u(1 - u^2) x y \Bigl(x + \frac{z}{2}\Bigr) \ge 0.
+\end{equation}
+Since $q_{\mathrm{sc}}(0) \le 0$, $q_{\mathrm{sc}}(+\infty) = +\infty$, and $w_C = \mu_C / s$ is the unique positive root of $q_{\mathrm{sc}}$ (or $w_C = 0$ if $x u = 0$), $q_{\mathrm{sc}}(w_*) \ge 0$ forces $\mu_C \le (x + z/2) d\sqrt{s}$. Swapping $x \leftrightarrow y$ gives $\mu_B \le (y + z/2) d\sqrt{s}$. Adding the two bounds and using $x + y + z = 1$ yields
+\[
+\Ncal_{A|C} + \Ncal_{A|B} = (D-1)(D-2)(a^2 + b^2) + 2(D-1)(\mu_C + \mu_B) \le (D-1)(D-2)s + 2(D-1)d\sqrt{s} = N_0.
+\]
+Conversely, on the $c = 0$ upper-branch curve~\eqref{eq:am-curve}, set $r_0 := d_0 \sqrt{s_0}$. Because $d_0 \ge \sqrt{s_0}$, we have $r_0 \ge s_0$. For every $f \in [0, 1]$ and $g = 1 - f$, the elementary identity (formalized as \texttt{thm1b\_branch\_comparison\_eq})
+\begin{equation}\label{eq:branch-comp}
+(f s_0 + 2 g r_0)^2 - (f^2 s_0^2 + 4 g r_0^2) = 4 f g r_0 (s_0 - r_0) \le 0
+\end{equation}
+implies $\sqrt{f^2 s_0^2 + 4 g r_0^2} - f s_0 \ge 2 g r_0$, and symmetrically $\sqrt{g^2 s_0^2 + 4 f r_0^2} - g s_0 \ge 2 f r_0$. Adding these and combining with $(D-1)(D-2)(f + g)s_0$ gives $x_{\mathrm{AM}}(f; D, N_0) + y_{\mathrm{AM}}(f; D, N_0) \ge (D-1)(D-2)s_0 + 2(D-1)r_0 = N_0$. Since $\Ncal_{A|C}^{\mathrm{AM}}(\cdot; N_0)$ is strictly decreasing, any point $(\Ncal_{A|C}, \Ncal_{A|B})$ with $\Ncal_{A|C} + \Ncal_{A|B} \le N_0$ satisfies $\Ncal_{A|C} \le N_0 - \Ncal_{A|B} \le \Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; N_0)$. Combining this with part (a) proves~\eqref{eq:am-outer-bound}.
+
+\emph{Part (c).} Fix $N_0 \in (0, D-1)$, so $s_0 \in (0, 1/D)$ and $d_0 > \sqrt{s_0} > 0$. Expanding~\eqref{eq:am-curve} in $\varepsilon := 1 - f \downarrow 0$ gives
+\begin{align*}
+y_{\mathrm{AM}}(1-\varepsilon; D, N_0) &= (D-1)\Bigl((D-2)s_0 + \sqrt{(1-\varepsilon)^2 s_0^2 + 4\varepsilon s_0 d_0^2} - (1-\varepsilon)s_0\Bigr) \\
+&= (D-1)\Bigl(D - 2 + \frac{2 d_0^2}{s_0}\Bigr) s_0 \varepsilon + O(\varepsilon^2), \\
+N_0 - x_{\mathrm{AM}}(1-\varepsilon; D, N_0) &= (D-1)\Bigl((D-2)s_0 \varepsilon + 2 d_0 \sqrt{s_0} - \sqrt{\varepsilon^2 s_0^2 + 4(1-\varepsilon)s_0 d_0^2} + \varepsilon s_0\Bigr) \\
+&= (D-1)\Bigl(D - 1 + \frac{d_0}{\sqrt{s_0}}\Bigr) s_0 \varepsilon + O(\varepsilon^2).
+\end{align*}
+Dividing and letting $\varepsilon \downarrow 0$ gives~\eqref{eq:am-slope}. Writing $\kappa := d_0/\sqrt{s_0} > 1$, we have $S_{\mathrm{AM}} = (D - 2 + 2\kappa^2)/(D - 1 + \kappa)$, whose difference from $1$ is $(\kappa - 1)(2\kappa + 1)/(D - 1 + \kappa) > 0$, hence $S_{\mathrm{AM}}(D, N_0) \in (1, \infty)$.
+\end{proof}
+
+\section{Unconditional All-\texorpdfstring{$D \ge 3$}{D >= 3} Disproof of the Achievable-Set Conjecture}
+
+We now show that breaking the $S_{D-1}$ mode symmetry of~\eqref{eq:am-family} creates an infinite boundary-slope obstruction against $\Rcal_{\mathrm{AM}}(D)$ in every dimension $D \ge 3$. For any $D \ge 3$ and any integer split $k, m \ge 1$ with $k + m = D - 1$, define the four-parameter pure state in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$:
+\begin{equation}\label{eq:two-block}
+\ket{\Psi_{D,k,m}(d, b, \beta, \alpha)} := d\ket{000} + b\sum_{j=1}^{k}\ket{jj0} + \sum_{j=k+1}^{D-1}\bigl(\beta\ket{jj0} + \alpha\ket{j0j}\bigr),
+\end{equation}
+with real amplitudes $d, b, \beta, \alpha > 0$ satisfying $d^2 + k b^2 + m(\beta^2 + \alpha^2) = 1$.
+
+\begin{theorem}[All-$D \ge 3$ Disproof of the Allen-Meyer Achievable-Set Conjecture]\label{thm:disproof}
+Let $D \ge 3$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact block-diagonalization and closed-form negativities:} For every split $k, m \ge 1$ ($k+m=D-1$) and all positive normalized amplitudes $(d, b, \beta, \alpha)$, the partial transposes $\rho_{A|B}^{T_A}$ and $\rho_{A|C}^{T_A}$ of $\ket{\Psi_{D,k,m}}$ decompose orthogonally into $1 \times 1$ and $2 \times 2$ blocks, yielding the exact closed-form negativities
+\begin{align}
+\Ncal_{A|BC} &= \Bigl(d + k b + m\sqrt{\beta^2 + \alpha^2}\Bigr)^2 - 1, \label{eq:km-nABC}\\
+\Ncal_{A|C} &= m(m-1)\alpha^2 + m\Bigl(\sqrt{\beta^4 + 4 d^2 \alpha^2} - \beta^2\Bigr), \label{eq:km-nAC}\\
+\Ncal_{A|B} &= (k b + m\beta)^2 - k b^2 - m\beta^2 + 2 k d b + m\Bigl(\sqrt{\alpha^4 + 4 d^2 \beta^2} - \alpha^2\Bigr). \label{eq:km-nAB}
+\end{align}
+\item[(b)] \textbf{Infinite boundary slope and unbounded violation ratio on every $N_0 \in (0, D-2]$:} Fix any $D \ge 3$ and any slice $N_0 \in (0, D-2]$. Taking $k = D-2, m = 1$ with $\beta \downarrow 0^+$ and $\alpha = \beta^2/5$, choose $(d, b)$ on the smooth path solving $d^2 + (D-2)b^2 = 1 - \beta^2 - \alpha^2$ and $d + (D-2)b = \sqrt{N_0 + 1} - \sqrt{\beta^2 + \alpha^2}$ with $d > 0$ bounded away from $0$. Then $\Ncal_{A|BC} = N_0$ identically and
+\begin{equation}\label{eq:infinite-slope}
+\lim_{\beta \downarrow 0^+} \frac{\Ncal_{A|C}}{N_0 - \Ncal_{A|B}} = +\infty, \qquad \lim_{\beta \downarrow 0^+} \frac{\Ncal_{A|C}}{\Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; N_0)} = +\infty.
+\end{equation}
+In particular, $(\Ncal_{A|C}^2, \Ncal_{A|B}^2, \Ncal_{A|BC}^2) \notin \Rcal_{\mathrm{AM}}(D)$, unconditionally disproving the Allen-Meyer achievable-set conjecture in every dimension $D \ge 3$.
+\item[(c)] \textbf{Certified all-$D$ witnesses and persistent $\Theta(1)$ absolute violation:} Explicit rational-squared choices of $(b^2, \beta^2, \alpha^2)$ certified via zero-float rational-interval arithmetic attain multiplicative violations exceeding $24.39\times$ at $D = 3$ up to $208.13\times$ at $D = 100$ (Table~\ref{tab:disproof-witnesses}, Panel~A), and with balanced splits sustain an absolute violation $\Ncal_{A|C} - \Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; \Ncal_{A|BC}) > 0.0036$ across all $D \in \{3, 4, 5, 6, 10, 20, 50, 100\}$ (Table~\ref{tab:disproof-witnesses}, Panel~B).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Writing
+\[
+\ket{\Psi_{D,k,m}} = d\ket{0}_A\ket{00}_{BC} + \sum_{j=1}^k b\ket{j}_A\ket{j0}_{BC} + \sum_{j=k+1}^{D-1}\sqrt{\beta^2+\alpha^2}\ket{j}_A\ket{w_j}_{BC}
+\]
+with orthonormal states $\ket{w_j} = (\beta\ket{j0}+\alpha\ket{0j})/\sqrt{\beta^2+\alpha^2}$ gives the Schmidt decomposition across $A|BC$, immediately yielding~\eqref{eq:km-nABC}.
+
+For $\rho_{A|C} = \Tr_B \ketbra{\Psi_{D,k,m}}{\Psi_{D,k,m}}$, tracing over the orthonormal basis $\{\ket{0}_B, \ket{1}_B, \dots, \ket{D-1}_B\}$ gives
+\[
+\rho_{A|C} = \ketbra{\chi_C}{\chi_C} + b^2\sum_{j=1}^k \ketbra{j,0}{j,0} + \beta^2\sum_{j=k+1}^{D-1}\ketbra{j,0}{j,0}, \qquad \ket{\chi_C} := d\ket{0,0} + \alpha\sum_{j=k+1}^{D-1}\ket{j,j}.
+\]
+Taking the partial transpose on $A$ replaces $\ketbra{i,i}{j,j}$ by $\ketbra{j,i}{i,j}$ while fixing all diagonal terms $\ketbra{j,0}{j,0}$. Therefore $\rho_{A|C}^{T_A}$ decomposes into:
+\begin{itemize}
+\item $1 \times 1$ positive diagonal blocks $d^2\ketbra{0,0}{0,0}$, $\alpha^2\ketbra{j,j}{j,j}$ ($j > k$), and $b^2\ketbra{j,0}{j,0}$ ($1 \le j \le k$), orthogonal to all off-diagonal couplings;
+\item $\binom{m}{2}$ identical $2 \times 2$ blocks on $\mathrm{span}\{\ket{i,j}, \ket{j,i}\}$ ($k+1 \le i < j \le D-1$), each equal to $\begin{psmallmatrix} 0 & \alpha^2 \\ \alpha^2 & 0 \end{psmallmatrix}$ with unique negative eigenvalue $-\alpha^2$;
+\item $m$ identical $2 \times 2$ blocks on $\mathrm{span}\{\ket{0,j}, \ket{j,0}\}$ ($k+1 \le j \le D-1$), each equal to $\begin{psmallmatrix} 0 & d\alpha \\ d\alpha & \beta^2 \end{psmallmatrix}$ with unique negative eigenvalue $(\beta^2 - \sqrt{\beta^4 + 4 d^2 \alpha^2})/2$.
+\end{itemize}
+Summing twice the magnitudes of all negative eigenvalues yields~\eqref{eq:km-nAC}.
+
+Similarly, tracing out $C$ yields
+\[
+\rho_{A|B} = \ketbra{\chi_B}{\chi_B} + \alpha^2\sum_{j=k+1}^{D-1}\ketbra{j,0}{j,0}, \qquad \ket{\chi_B} := d\ket{0,0} + b\sum_{j=1}^k\ket{j,j} + \beta\sum_{j=k+1}^{D-1}\ket{j,j}.
+\]
+In $\rho_{A|B}^{T_A}$, the incoherent terms $\alpha^2\ketbra{j,0}{j,0}$ ($j > k$) couple exclusively with the $(0,j)$ off-diagonal terms $d\beta(\ketbra{0,j}{j,0} + \ketbra{j,0}{0,j})$. Thus $\rho_{A|B}^{T_A}$ decomposes into positive $1 \times 1$ diagonal blocks, $\binom{k}{2}$ blocks $\begin{psmallmatrix} 0 & b^2 \\ b^2 & 0 \end{psmallmatrix}$, $k m$ blocks $\begin{psmallmatrix} 0 & b\beta \\ b\beta & 0 \end{psmallmatrix}$, $\binom{m}{2}$ blocks $\begin{psmallmatrix} 0 & \beta^2 \\ \beta^2 & 0 \end{psmallmatrix}$, $k$ blocks $\begin{psmallmatrix} 0 & d b \\ d b & 0 \end{psmallmatrix}$, and $m$ blocks $\begin{psmallmatrix} 0 & d\beta \\ d\beta & \alpha^2 \end{psmallmatrix}$. Summing twice the negative eigenvalue magnitudes gives $k(k-1)b^2 + 2 k m b\beta + m(m-1)\beta^2 + 2 k d b + m(\sqrt{\alpha^4 + 4 d^2\beta^2} - \alpha^2)$, which simplifies to~\eqref{eq:km-nAB}.
+
+\emph{Part (b).} Fix $N_0 \in (0, D-2]$ and set $R := \sqrt{N_0 + 1} \in (1, \sqrt{D-1}]$. For $k = D-2, m = 1$, we seek $d, b > 0$ satisfying $d + (D-2)b = R - \sqrt{\beta^2+\alpha^2} =: U$ and $d^2 + (D-2)b^2 = 1 - \beta^2 - \alpha^2 =: V$. Eliminating $b = (U - d)/(D-2)$ gives the quadratic $(D-1)d^2 - 2 U d + U^2 - (D-2)V = 0$, whose discriminant is $4(D-2)\bigl((D-1)V - U^2\bigr)$. Since
+\[
+(D-1)V - U^2 = (D - 1 - R^2) + 2 R \sqrt{\beta^2 + \alpha^2} - D(\beta^2 + \alpha^2),
+\]
+this quantity is strictly positive for all sufficiently small $\beta > 0$ (even at $R = \sqrt{D-1}$, where $2 R \beta$ dominates $-D\beta^2$). Taking the larger root $d(\beta) = \bigl(U + \sqrt{(D-2)((D-1)V - U^2)}\bigr)/(D-1)$ gives $\lim_{\beta \downarrow 0^+} d(\beta) = d_* \ge 1/\sqrt{D-1} > 0$, and $b(\beta) = (U - d(\beta))/(D-2) > 0$ holds because $d(\beta) < U \iff \sqrt{(D-2)((D-1)V - U^2)} < (D-2)U \iff V < U^2$, which is strictly satisfied for all sufficiently small $\beta > 0$ since $\lim_{\beta \downarrow 0^+} U^2 = R^2 = N_0 + 1 > 1 = \lim_{\beta \downarrow 0^+} V$.
+
+Now set $\alpha = \beta^2 / 5$ and $r := \sqrt{\beta^2 + \alpha^2}$. Using $d^2 - 1 = -k b^2 - \beta^2 - \alpha^2$ in $N_0 = R^2 - 1 = (d + k b + r)^2 - 1$ cancels $-k b^2 - \beta^2 - \alpha^2$ identically against~\eqref{eq:km-nAB} ($m = 1$), yielding the exact algebraic difference
+\begin{align*}
+\Ncal_{A|C} &= \sqrt{\beta^4 + \frac{4}{25} d^2 \beta^4} - \beta^2 = \Bigl(\sqrt{1 + \tfrac{4}{25}d_*^2} - 1\Bigr)\beta^2 + o(\beta^2), \\
+N_0 - \Ncal_{A|B} &= 2 R (r - \beta) - (r - \beta)^2 + \Bigl(2 d\beta - \sqrt{\alpha^4 + 4 d^2\beta^2}\Bigr) = \frac{R}{25}\,\beta^3 + O(\beta^5).
+\end{align*}
+Here $2 R(r - \beta) = R\alpha^2/\beta + O(\alpha^4/\beta^3) = \frac{R}{25}\beta^3 + O(\beta^5)$, while $(r - \beta)^2 = O(\beta^6)$ and $2 d\beta - \sqrt{\alpha^4 + 4 d^2\beta^2} = -\alpha^4/(4 d\beta) + O(\alpha^8/\beta^3) = O(\beta^7)$. Since $\sqrt{1 + \frac{4}{25}d_*^2} - 1 > 0$, the ratio diverges as
+\[
+\frac{\Ncal_{A|C}}{N_0 - \Ncal_{A|B}} \sim \frac{25\bigl(\sqrt{1 + \tfrac{4}{25}d_*^2} - 1\bigr)}{R}\,\beta^{-1} \xrightarrow{\beta \downarrow 0^+} +\infty.
+\]
+By Theorem~\ref{thm:am-region}(c), $\Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; N_0) \sim S_{\mathrm{AM}}(D, N_0)(N_0 - \Ncal_{A|B})$ with $S_{\mathrm{AM}}(D, N_0) < \infty$, so $\Ncal_{A|C}/\Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; N_0) \to +\infty$, proving~\eqref{eq:infinite-slope}.
+
+\emph{Part (c).} The explicit rational-squared parameters and rigorously certified rational intervals are verified by \texttt{verify/verify\_zero\_float.py} (Table~\ref{tab:disproof-witnesses} and Figure~\ref{fig:violation}) and cross-checked at 60-digit precision and against dense $D^2 \times D^2$ eigendecompositions in \texttt{verify/hp\_check.py} (maximum dense residual $2.22 \times 10^{-15}$).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Zero-float rational-interval certified disproof witnesses of the Allen-Meyer achievable-set conjecture in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$ (Theorem~\ref{thm:disproof}). Panel~A: high-ratio boundary-slope family ($k = D-2, m = 1$, $b^2 = 1/(4k)$, $\beta = 1/(50D)$, $\alpha = \beta^2/5$). Panel~B: balanced-split persistent $\Theta(1)$ absolute-excess witnesses. All lower bounds (\texttt{Ratio} and \texttt{Excess}) use directed downward rounding from \texttt{verify/verify\_zero\_float.py}.}
+\label{tab:disproof-witnesses}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\multicolumn{7}{c}{\textbf{Panel A: High-Ratio Boundary-Slope Witnesses ($k = D-2$, $m = 1$)}} \\
+\midrule
+$D$ & $b^2$ & $\beta$ & $\Ncal_{A|BC}$ & $\Ncal_{A|C}$ & $\Ncal_{A|C}^{\mathrm{AM}}$ & Ratio $\ge$ \\
+\midrule
+$3$   & $1/4$   & $1/150$  & $0.8842130894$  & $2.590985 \times 10^{-6}$ & $1.062262 \times 10^{-7}$ & $24.391202\times$ \\
+$4$   & $1/8$   & $1/200$  & $1.4904556442$  & $1.457466 \times 10^{-6}$ & $4.169853 \times 10^{-8}$ & $34.952447\times$ \\
+$5$   & $1/12$  & $1/250$  & $2.0138403369$  & $9.327890 \times 10^{-7}$ & $2.218062 \times 10^{-8}$ & $42.054227\times$ \\
+$6$   & $1/16$  & $1/300$  & $2.4944781069$  & $6.477743 \times 10^{-7}$ & $1.358565 \times 10^{-8}$ & $47.680778\times$ \\
+$10$  & $1/32$  & $1/500$  & $4.2086041582$  & $2.332009 \times 10^{-7}$ & $3.625300 \times 10^{-9}$ & $64.325934\times$ \\
+$50$  & $1/192$ & $1/2500$ & $17.7534634616$ & $9.328080 \times 10^{-9}$ & $6.344000 \times 10^{-11}$ & $147.040580\times$ \\
+$100$ & $1/392$ & $1/5000$ & $32.8255401803$ & $2.332020 \times 10^{-9}$ & $1.120000 \times 10^{-11}$ & $208.130377\times$ \\
+\midrule
+\multicolumn{7}{c}{\textbf{Panel B: Persistent $\Theta(1)$ Absolute-Excess Witnesses}} \\
+\midrule
+$D$ & $(k, m)$ & $\Ncal_{A|BC}$ & $\Ncal_{A|B}$ & $\Ncal_{A|C}$ & $\Ncal_{A|C}^{\mathrm{AM}}$ & Excess $\ge$ \\
+\midrule
+$3$   & $(1,1)$   & $1.162816$  & $1.160076$  & $0.015341$ & $0.011657$ & $+0.003683$ \\
+$4$   & $(2,1)$   & $1.946213$  & $1.943490$  & $0.013023$ & $0.009372$ & $+0.003650$ \\
+$5$   & $(2,2)$   & $2.054465$  & $2.051847$  & $0.016415$ & $0.012338$ & $+0.004076$ \\
+$6$   & $(2,3)$   & $2.160047$  & $2.157758$  & $0.017256$ & $0.013260$ & $+0.003996$ \\
+$10$  & $(4,5)$   & $3.707749$  & $3.705411$  & $0.017802$ & $0.013439$ & $+0.004363$ \\
+$20$  & $(9,10)$  & $7.139525$  & $7.137239$  & $0.018132$ & $0.013530$ & $+0.004602$ \\
+$50$  & $(24,25)$ & $16.398091$ & $16.395913$ & $0.018264$ & $0.013496$ & $+0.004767$ \\
+$100$ & $(49,50)$ & $30.704406$ & $30.702358$ & $0.017970$ & $0.013125$ & $+0.004844$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_violation_and_scaling.pdf}
+\caption{All-dimension refutation of the Allen-Meyer achievable-set conjecture (Theorem~\ref{thm:disproof}). (a)~Multiplicative violation ratio $\Ncal_{A|C}/\Ncal_{A|C}^{\mathrm{AM}}$ at $D = 3$ as $\beta \downarrow 0^+$ with $\alpha = \beta^2/5$, showing the unbounded boundary-slope blowup and the certified $24.39\times$ witness. (b)~Dimension-persistent $\Theta(1)$ absolute violation across $D \in [3, 100]$ attained by balanced two-block splits.}
+\label{fig:violation}
+\end{figure}
+
+\section{Asymmetric Generalized-\texorpdfstring{$W$}{W} Spectral Slope Law and Upper-Regime Phase Transition}
+
+Theorem~\ref{thm:disproof}(b) shows that the boundary slope blows up to $+\infty$ across the entire lower entanglement interval $N_0 \in (0, D-2]$. To analyze the upper regime $N_0 \in (D-2, D-1)$, where every Schmidt coefficient is strictly bounded away from zero, consider the full $(2D-1)$-parameter asymmetric generalized-$W$ class in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$:
+\begin{equation}\label{eq:genW}
+\ket{\Psi(d, \mathbf{a}, \mathbf{b})} := d\ket{000} + \sum_{j=1}^{D-1}\bigl(a_j\ket{j0j} + b_j\ket{jj0}\bigr), \qquad d^2 + \sum_{j=1}^{D-1}(a_j^2 + b_j^2) = 1,
+\end{equation}
+with $d \ge 0$ and $\mathbf{a} = (a_1,\dots,a_{D-1}), \mathbf{b} = (b_1,\dots,b_{D-1}) \in \mathbb{R}_{\ge 0}^{D-1}$. Repeating the exact $1 \times 1$ and $2 \times 2$ block decomposition of Theorem~\ref{thm:disproof}(a) yields
+\begin{align}
+\Ncal_{A|BC} &= \Bigl(d + \sum_{j=1}^{D-1}\sqrt{a_j^2 + b_j^2}\Bigr)^2 - 1, \label{eq:genW-nABC}\\
+\Ncal_{A|C} &= \Bigl(\sum_{j=1}^{D-1} a_j\Bigr)^2 - \sum_{j=1}^{D-1} a_j^2 + \sum_{j=1}^{D-1}\Bigl(\sqrt{b_j^4 + 4 d^2 a_j^2} - b_j^2\Bigr), \label{eq:genW-nAC}\\
+\Ncal_{A|B} &= \Bigl(\sum_{j=1}^{D-1} b_j\Bigr)^2 - \sum_{j=1}^{D-1} b_j^2 + \sum_{j=1}^{D-1}\Bigl(\sqrt{a_j^4 + 4 d^2 b_j^2} - a_j^2\Bigr). \label{eq:genW-nAB}
+\end{align}
+
+\begin{theorem}[Spectral Boundary-Slope Law and Upper-Regime Violations]\label{thm:phase-transition}
+Let $D \ge 3$, fix any positive vector $(d, \mathbf{b}) \in \mathbb{R}_{>0}^D$ with $d^2 + \sum_{j=1}^{D-1} b_j^2 = 1$, and set $R := d + \sum_{j=1}^{D-1} b_j = \sqrt{N_0 + 1}$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact quadratic-form spectral law:} Along any normalized perturbation $(d(\varepsilon), \mathbf{a}(\varepsilon), \mathbf{b}(\varepsilon)) = \bigl(\lambda(\varepsilon)d, \varepsilon\mathbf{u}, \lambda(\varepsilon)\mathbf{b}\bigr)$ with $\mathbf{u} \in \mathbb{R}_{\ge 0}^{D-1} \setminus \{\mathbf{0}\}$ and $\lambda(\varepsilon) = (1 - \varepsilon^2\|\mathbf{u}\|_2^2)^{1/2}$, the limiting boundary slope as $\varepsilon \downarrow 0^+$ is the generalized Rayleigh quotient
+\begin{equation}\label{eq:rayleigh-slope}
+S(d, \mathbf{b}; \mathbf{u}) := \lim_{\varepsilon \downarrow 0^+} \frac{\Ncal_{A|C}}{\Ncal_{A|BC} - \Ncal_{A|B}} = \frac{\bigl(\sum_{j=1}^{D-1} u_j\bigr)^2 + \sum_{j=1}^{D-1} c_j u_j^2}{\sum_{j=1}^{D-1} w_j u_j^2},
+\end{equation}
+where $c_j := 2 d^2/b_j^2 - 1$ and $w_j := R/b_j > 0$. Its maximum over all $\mathbf{u} \in \mathbb{R}_{\ge 0}^{D-1} \setminus \{\mathbf{0}\}$ equals the principal eigenvalue
+\begin{equation}\label{eq:spectral-slope}
+S_{\max}(d, \mathbf{b}) = \lambda_{\max}\!\Bigl(W^{-1/2}\bigl(\mathbf{1}\mathbf{1}^T + \operatorname{diag}(c_1,\dots,c_{D-1})\bigr)W^{-1/2}\Bigr),
+\end{equation}
+where $W = \operatorname{diag}(w_1,\dots,w_{D-1})$ and $\mathbf{1} = (1,\dots,1)^T$. At the symmetric Allen-Meyer point $b_j = \sqrt{s_0}$, $d = d_0$,~\eqref{eq:spectral-slope} reduces identically to $S_{\mathrm{AM}}(D, N_0)$ in~\eqref{eq:am-slope}.
+\item[(b)] \textbf{Certified strict violations in the upper regime $N_0 > D - 2$:} Symmetry-breaking violations of $\Rcal_{\mathrm{AM}}(D)$ persist strictly past the infinite-slope threshold $N_0 = D - 2$ into $(D-2, D-1)$. Explicit zero-float certified rational witnesses in Table~\ref{tab:upper-regime} achieve $\Ncal_{A|BC} > D - 2$ and $\Ncal_{A|C} > \Ncal_{A|C}^{\mathrm{AM}}(\Ncal_{A|B}; \Ncal_{A|BC})$ for $D \in \{3, 4, 5, 10\}$ with violation ratios between $1.5164\times$ and $1.9378\times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Since $d^2 + \sum_{j=1}^{D-1} b_j^2 = 1$, we have $\bigl(\sum_j b_j\bigr)^2 - \sum_j b_j^2 + 2 d \sum_j b_j = R^2 - 1$, and $\lambda(\varepsilon)^2 = 1 - \varepsilon^2 \sum_{j=1}^{D-1} u_j^2$. Expanding~\eqref{eq:genW-nABC}, \eqref{eq:genW-nAC}, and~\eqref{eq:genW-nAB} to order $\varepsilon^2$ gives
+\begin{align*}
+\Ncal_{A|C} &= \varepsilon^2\left[\Bigl(\sum_{j=1}^{D-1} u_j\Bigr)^2 + \sum_{j=1}^{D-1}\Bigl(\frac{2 d^2}{b_j^2} - 1\Bigr) u_j^2\right] + O(\varepsilon^4), \\
+\Ncal_{A|BC} &= \Bigl(\lambda R + \frac{\varepsilon^2}{2\lambda}\sum_{j=1}^{D-1}\frac{u_j^2}{b_j} + O(\varepsilon^4)\Bigr)^2 - 1 = \lambda^2 R^2 - 1 + \varepsilon^2 R \sum_{j=1}^{D-1}\frac{u_j^2}{b_j} + O(\varepsilon^4), \\
+\Ncal_{A|B} &= \lambda^2(R^2 - 1) - \varepsilon^2\sum_{j=1}^{D-1} u_j^2 + O(\varepsilon^4),
+\end{align*}
+where in $\Ncal_{A|B}$ we used $\sqrt{\varepsilon^4 u_j^4 + 4\lambda^4 d^2 b_j^2} - \varepsilon^2 u_j^2 = 2\lambda^2 d b_j - \varepsilon^2 u_j^2 + O(\varepsilon^4)$. Subtracting $\Ncal_{A|B}$ from $\Ncal_{A|BC}$, the normalization defect $(\lambda^2 R^2 - 1) - \lambda^2(R^2 - 1) = \lambda^2 - 1 = -\varepsilon^2\sum_j u_j^2$ cancels the term $+\varepsilon^2\sum_j u_j^2$ identically, leaving
+\[
+\Ncal_{A|BC} - \Ncal_{A|B} = \varepsilon^2 R \sum_{j=1}^{D-1}\frac{u_j^2}{b_j} + O(\varepsilon^4).
+\]
+Dividing $\Ncal_{A|C}$ by $\Ncal_{A|BC} - \Ncal_{A|B}$ and taking $\varepsilon \downarrow 0^+$ yields~\eqref{eq:rayleigh-slope}.
+
+Substituting $\mathbf{v} = W^{1/2}\mathbf{u}$ transforms~\eqref{eq:rayleigh-slope} into $\mathbf{v}^T M \mathbf{v} / \|\mathbf{v}\|_2^2$ with
+\[
+M := W^{-1/2}\bigl(\mathbf{1}\mathbf{1}^T + \operatorname{diag}(c_1,\dots,c_{D-1})\bigr)W^{-1/2}.
+\]
+Every off-diagonal entry of $M$ is $w_i^{-1/2} w_j^{-1/2} > 0$, so replacing each component $v_j$ by $|v_j|$ never decreases $\mathbf{v}^T M \mathbf{v}$. Therefore $\max_{\mathbf{u} \ge \mathbf{0},\,\mathbf{u} \neq \mathbf{0}} S(d, \mathbf{b}; \mathbf{u}) = \max_{\mathbf{v} \neq \mathbf{0}} \mathbf{v}^T M \mathbf{v}/\|\mathbf{v}\|_2^2 = \lambda_{\max}(M)$, proving~\eqref{eq:spectral-slope}. At $b_j = \sqrt{s_0}$ and $d = d_0$, we have $R/\sqrt{s_0} = D - 1 + d_0/\sqrt{s_0}$ and $M = (D-1 + d_0/\sqrt{s_0})^{-1}(\mathbf{1}\mathbf{1}^T + (2d_0^2/s_0 - 1)I)$, whose principal eigenvalue (attained at $\mathbf{v} = \mathbf{1}$) is $(D - 2 + 2 d_0^2/s_0)/(D - 1 + d_0/\sqrt{s_0}) = S_{\mathrm{AM}}(D, N_0)$.
+
+\emph{Part (b).} The upper-regime witnesses in Table~\ref{tab:upper-regime} are certified in exact rational-interval arithmetic by \texttt{verify/verify\_zero\_float.py}. Figure~\ref{fig:phase} illustrates the resulting two-block slope ratio $S_{\max}/S_{\mathrm{AM}}$ across $N_0 \in (D-2, D-1)$ and the numerical two-block crossover thresholds $N_*(D)$ computed by \texttt{verify/hp\_check.py} (reported in Table~\ref{tab:upper-regime}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Upper-regime ($N_0 > D - 2$) symmetry-breaking violations (Theorem~\ref{thm:phase-transition}). Columns 2 to 8 are exact rational-interval certified witnesses from \texttt{verify/verify\_zero\_float.py} ($k = D-2, m = 1$); the rightmost column reports the numerical two-block slope crossover threshold $N_*(D)$ from \texttt{verify/hp\_check.py}.}
+\label{tab:upper-regime}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$D$ & $b^2$ & $\beta^2$ & $\alpha^2$ & $\Ncal_{A|BC}$ & $\Ncal_{A|C}$ & $\Ncal_{A|C}^{\mathrm{AM}}$ & Ratio $\ge$ & $N_*(D)$ (num.) \\
+\midrule
+$3$  & $1/4$    & $1/50$   & $1/10000$   & $1.238364$ & $0.00630513$ & $0.00415784$ & $1.5164\times$ & $1.871539$ \\
+$4$  & $11/50$  & $1/100$  & $1/20000$   & $2.168112$ & $0.00449103$ & $0.00255396$ & $1.7584\times$ & $2.745215$ \\
+$5$  & $9/50$   & $1/200$  & $1/40000$   & $3.073122$ & $0.00339628$ & $0.00175259$ & $1.9378\times$ & $3.643436$ \\
+$10$ & $21/200$ & $1/1000$ & $1/1000000$ & $8.136604$ & $0.00027906$ & $0.00014729$ & $1.8946\times$ & $8.367851$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{../figures/fig2_slope_phase_transition.pdf}
+\caption{Symmetry-breaking boundary-slope phase transition in the upper regime $N_0 \in (D-2, D-1)$ (Theorem~\ref{thm:phase-transition}). As $N_0 \downarrow D-2$, the two-block slope ratio $S_{\max}(D, N_0)/S_{\mathrm{AM}}(D, N_0)$ diverges to $+\infty$; symmetry breaking persists strictly above $1$ up to the numerical two-block threshold $N_*(D)$ (Table~\ref{tab:upper-regime}).}
+\label{fig:phase}
+\end{figure}
+
+\section{Exact \texorpdfstring{$\Theta(D^{-1/2})$}{Theta(D\^{}\{-1/2\})} Asymptotics and Sharp Generalized-\texorpdfstring{$W$}{W} Linear Monogamy}
+
+We now turn to the second Allen-Meyer conjecture, which predicts that in the large-$D$ limit the monogamy constraint reduces to linear monogamy $\Ncal_{A|BC} \ge \Ncal_{A|B} + \Ncal_{A|C}$ up to $O(1/D)$ corrections~\cite{AM17}. We resolve both the exact asymptotic rate and the exact universal linear-monogamy ceilings across the full $(2D-1)$-parameter generalized-$W$ class~\eqref{eq:genW}.
+
+\begin{theorem}[Refutation of $O(1/D)$ Error Scaling and Sharp Generalized-$W$ Monogamy]\label{thm:asymptotics}
+Let $D \ge 2$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact $\Theta(D^{-1/2})$ boundary-layer excess (refuting $O(1/D)$):} Inside the symmetric Allen-Meyer family~\eqref{eq:am-family} ($c = 0$), setting $d = 1/\sqrt{2}$ and $a = b = \frac{1}{2\sqrt{D-1}}$ yields macroscopic entanglement $\Ncal_{A|BC} = \frac{D-2}{2} + \sqrt{D-1}$ together with the exact linear-monogamy violation
+\begin{equation}\label{eq:boundary-layer}
+\Ncal_{A|B} + \Ncal_{A|C} - \Ncal_{A|BC} = \frac{\sqrt{8D - 7} - 2\sqrt{D - 1} - 1}{2} = (\sqrt{2} - 1)\sqrt{D - 1} - \frac{1}{2} + O(D^{-1/2}).
+\end{equation}
+In particular, both the $(D-1)$-normalized excess $\frac{\Ncal_{A|B} + \Ncal_{A|C} - \Ncal_{A|BC}}{D - 1} = \frac{\sqrt{2}-1}{\sqrt{D-1}} + O(D^{-1})$ and the relative excess $\frac{\Ncal_{A|B} + \Ncal_{A|C}}{\Ncal_{A|BC}} - 1 = \frac{2(\sqrt{2}-1)}{\sqrt{D-1}} + O(D^{-1})$ decay strictly as $\Theta(D^{-1/2})$, refuting the $O(1/D)$ rate conjectured in~\cite{AM17}.
+\item[(b)] \textbf{Sharp universal linear-monogamy excess bound across the full generalized-$W$ class:} For every state $\ket{\Psi(d, \mathbf{a}, \mathbf{b})}$ in the $(2D-1)$-parameter asymmetric generalized-$W$ class~\eqref{eq:genW},
+\begin{equation}\label{eq:genW-excess-bound}
+\Ncal_{A|B} + \Ncal_{A|C} \le \Ncal_{A|BC} + 2(\sqrt{2} - 1)\, d\sqrt{1 - d^2}\,\sqrt{D - 1} \le \Ncal_{A|BC} + (\sqrt{2} - 1)\sqrt{D - 1},
+\end{equation}
+matching~\eqref{eq:boundary-layer} to the exact sharp leading constant $\sqrt{2} - 1$.
+\item[(c)] \textbf{Exact universal sum ceiling across the full generalized-$W$ class:} For every state $\ket{\Psi(d, \mathbf{a}, \mathbf{b})}$ in~\eqref{eq:genW} and every $D \ge 2$,
+\begin{equation}\label{eq:genW-sum-ceiling}
+\Ncal_{A|B} + \Ncal_{A|C} < D - \frac{7}{8}.
+\end{equation}
+This ceiling is asymptotically sharp: on the symmetric Allen-Meyer family, $\sup_{\Rcal_{\mathrm{AM}}(D)}(\Ncal_{A|B} + \Ncal_{A|C}) = (D - 1) + \frac{1}{8} - O(D^{-1}) \uparrow D - \frac{7}{8}$ as $D \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Substituting $d^2 = 1/2$ and $a^2 = b^2 = s/2 = \frac{1}{4(D-1)}$ into~\eqref{eq:am-nABC} and~\eqref{eq:am-c0-closed} gives $\Ncal_{A|BC} = \frac{D-2}{2} + \sqrt{D-1}$ and $\Ncal_{A|B} + \Ncal_{A|C} = \frac{D-2}{2} + (D-1)\bigl(\sqrt{s^2 + 8 s d^2} - s\bigr) = \frac{D-2}{2} + \frac{1}{2}(\sqrt{8D - 7} - 1)$. Subtracting $\Ncal_{A|BC}$ yields~\eqref{eq:boundary-layer}. (By contrast, along the fixed-bulk scaling $d = c_0/\sqrt{D}$ with $c_0 \ge 1$ fixed, $s = (1 - c_0^2/D)/(D-1)$ gives $\Ncal_{A|B} + \Ncal_{A|C} - \Ncal_{A|BC} = \sqrt{1 + 8 c_0^2} - 1 - 2 c_0 + O(D^{-1}) = O(1)$, so dividing by $D-1$ yields $O(1/D)$; this explains precisely why~\cite{AM17} missed the $d = \Theta(1)$ boundary layer where the excess grows as $\Theta(\sqrt{D})$.)
+
+\emph{Part (b).} Let $t_j := \sqrt{a_j^2 + b_j^2} \ge 0$ for $j = 1,\dots,D-1$, so $d^2 + \sum_{j=1}^{D-1} t_j^2 = 1$ and $\Ncal_{A|BC} = \bigl(d + \sum_j t_j\bigr)^2 - 1 = \bigl(\sum_j t_j\bigr)^2 - \sum_j t_j^2 + 2 d \sum_j t_j$. Summing~\eqref{eq:genW-nAC} and~\eqref{eq:genW-nAB} gives
+\begin{equation}\label{eq:genW-sum-raw}
+\Ncal_{A|B} + \Ncal_{A|C} = \Bigl(\sum_{j=1}^{D-1} a_j\Bigr)^2 + \Bigl(\sum_{j=1}^{D-1} b_j\Bigr)^2 - \sum_{j=1}^{D-1} t_j^2 + \sum_{j=1}^{D-1} \Bigl(\sqrt{b_j^4 + 4 d^2 a_j^2} + \sqrt{a_j^4 + 4 d^2 b_j^2} - t_j^2\Bigr).
+\end{equation}
+First, by the Euclidean triangle (Minkowski) inequality in $\mathbb{R}^2$ applied to the vectors $(a_j, b_j)^T$ (whose pairwise algebraic core is formalized in Lean~4 as \texttt{thm4b\_minkowski\_core}),
+\begin{equation}\label{eq:minkowski}
+\Bigl(\sum_{j=1}^{D-1} a_j\Bigr)^2 + \Bigl(\sum_{j=1}^{D-1} b_j\Bigr)^2 = \left\|\sum_{j=1}^{D-1}\begin{pmatrix} a_j \\ b_j \end{pmatrix}\right\|_2^2 \le \Bigl(\sum_{j=1}^{D-1} t_j\Bigr)^2.
+\end{equation}
+Second, for each fixed $j$ with $s_j = t_j^2 = a_j^2 + b_j^2 > 0$, consider $g_j(x) := \sqrt{(s_j - x)^2 + 4 d^2 x}$ for $x \in [0, s_j]$. A direct computation gives
+\[
+g_j''(x) = \frac{4 d^2 (s_j - d^2)}{\bigl((s_j - x)^2 + 4 d^2 x\bigr)^{3/2}}.
+\]
+If $t_j \le d$ ($s_j \le d^2$), then $g_j''(x) \le 0$ on $[0, s_j]$, so $g_j$ is concave and $g_j(a_j^2) + g_j(b_j^2) \le 2 g_j(s_j/2) = \sqrt{t_j^4 + 8 d^2 t_j^2}$. If $t_j > d$ ($s_j > d^2$), then $g_j''(x) > 0$, so $g_j$ is convex and $g_j(a_j^2) + g_j(b_j^2) \le g_j(0) + g_j(s_j) = t_j^2 + 2 d t_j$. Defining
+\begin{equation}\label{eq:phi-def}
+\phi_1(d, t) := \sqrt{t^4 + 8 d^2 t^2} - t^2 \quad (0 \le t \le d), \qquad \phi(d, t) := \begin{cases} \phi_1(d, t), & 0 \le t \le d, \\ 2 d t, & t > d, \end{cases}
+\end{equation}
+we therefore obtain from~\eqref{eq:genW-sum-raw} and~\eqref{eq:minkowski}:
+\begin{equation}\label{eq:genW-master}
+\Ncal_{A|B} + \Ncal_{A|C} \le \Bigl(\sum_{j=1}^{D-1} t_j\Bigr)^2 - \sum_{j=1}^{D-1} t_j^2 + \sum_{j=1}^{D-1} \phi(d, t_j) = \Ncal_{A|BC} + \sum_{j:\, t_j \le d}\bigl(\phi_1(d, t_j) - 2 d t_j\bigr).
+\end{equation}
+For every $t \ge 0$ and $d \ge 0$, $(2\sqrt{2}\,d + t)^2 = 8 d^2 + 4\sqrt{2}\,d t + t^2 \ge t^2 + 8 d^2$ implies $\sqrt{t^2 + 8 d^2} - t \le 2\sqrt{2}\,d$, hence $\phi_1(d, t) - 2 d t = t(\sqrt{t^2 + 8 d^2} - t - 2 d) \le 2(\sqrt{2}-1) d t$. Applying Cauchy-Schwarz $\sum_{j=1}^{D-1} t_j \le \sqrt{D-1}\sqrt{\sum_j t_j^2} = \sqrt{D-1}\sqrt{1 - d^2}$ and $2 d\sqrt{1 - d^2} \le 1$ yields~\eqref{eq:genW-excess-bound}.
+
+\emph{Part (c).} Starting from~\eqref{eq:genW-master}, let $I_1 := \{j \ge 1 : t_j \le d\}$ ($k := |I_1|$) and $I_2 := \{j \ge 1 : t_j > d\}$ ($m := |I_2| = D - 1 - k$). On $(0, d]$, differentiating $\phi_1(d, t) = t\sqrt{t^2 + 8 d^2} - t^2$ twice gives
+\[
+\frac{\partial^2 \phi_1}{\partial t^2} = -\frac{2\bigl(64 d^4 + 16 d^2 t^2 + t^4 - (12 d^2 + t^2) t \sqrt{t^2 + 8 d^2}\bigr)}{(t^2 + 8 d^2)^2} < 0,
+\]
+strictly negative on $(0, d]$ because for $0 < t \le d$, $(64 d^4 + 16 d^2 t^2 + t^4)^2 - (12 d^2 + t^2)^2 t^2 (t^2 + 8 d^2) = 4096 d^8 + 896 d^6 t^2 + 64 d^4 t^4 > 0$. Thus $t \mapsto \phi_1(d, t)$ is strictly concave on $[0, d]$.
+
+\emph{Case 1 ($m = 0$, all $t_j \le d$):} Let $T := \frac{1}{D-1}\sum_{j=1}^{D-1} t_j \in [0, d]$. By Cauchy-Schwarz, $(D-1)T^2 \le \sum_j t_j^2 = 1 - d^2$, so $\bigl(\sum_j t_j\bigr)^2 - \sum_j t_j^2 \le (D-1)(D-2)T^2$. By Jensen's inequality for concave $\phi_1(d, \cdot)$, $\sum_{j=1}^{D-1} \phi_1(d, t_j) \le (D-1)\phi_1(d, T)$. Since $t \mapsto (D-1)(D-2)t^2 + (D-1)\phi_1(d, t)$ is strictly increasing on $[0, \infty)$ (as $\phi_1'(d, t) = 2(4 d^2 + t^2 - t\sqrt{t^2+8d^2})/\sqrt{t^2+8d^2} > 0$, because $(4d^2+t^2)^2 - t^2(t^2+8d^2) = 16 d^4 > 0$), replacing $T$ by $\sqrt{s} := \sqrt{(1-d^2)/(D-1)}$ yields
+\[
+\Ncal_{A|B} + \Ncal_{A|C} \le (D-1)(D-2)s + (D-1)\bigl(\sqrt{s^2 + 8 s d^2} - s\bigr) = (D-1)(D-3)s + (D-1)\sqrt{s^2 + 8 s d^2}.
+\]
+Now note that for all $s \in [0, 1/(D-1)]$ and $D \ge 2$, the linear term $R_{\mathrm{lin}}(s) := D - \frac{7}{8} - (D-1)(D-3)s$ is strictly positive: for $D = 2$, $R_{\mathrm{lin}}(s) = \frac{9}{8} + s > 0$; for $D = 3$, $R_{\mathrm{lin}}(s) = \frac{17}{8} > 0$; for $D \ge 4$, $R_{\mathrm{lin}}(s) \ge D - \frac{7}{8} - (D-3) = \frac{17}{8} > 0$. Comparing $R_{\mathrm{lin}}(s)^2$ with $(D-1)^2(s^2 + 8 s(1 - (D-1)s))$ produces the exact quadratic
+\begin{equation}\label{eq:quad-78}
+R_{\mathrm{lin}}(s)^2 - (D-1)^2\bigl(s^2 + 8 s(1 - (D-1)s)\bigr) = A s^2 + B s + C,
+\end{equation}
+with $A = D(D-1)^2(D+2) > 0$, $B = -\frac{1}{4}(D-1)(8D^2 + D - 11)$, and $C = \frac{(8D-7)^2}{64}$, whose exact discriminant is
+\[
+B^2 - 4 A C = -\frac{(D - 1)^2 (120 D - 121)}{16} < 0 \qquad (\forall D \ge 2).
+\]
+(This completed-square strict positivity is formalized universally for all $D \ge 2$ in Lean~4 as \texttt{thm4c\_quadratic\_pos\_all\_D}.) Hence $(D-1)\sqrt{s^2 + 8 s d^2} < R_{\mathrm{lin}}(s)$, proving~\eqref{eq:genW-sum-ceiling} in Case~1.
+
+\emph{Case 2 ($m \ge 1$, at least one $t_j > d$):} If $k = 0$ (all $t_j > d$), then~\eqref{eq:genW-master} gives $\Ncal_{A|B} + \Ncal_{A|C} \le \Ncal_{A|BC} \le D - 1 < D - 7/8$. If $k \ge 1$, set $t_1 := \frac{1}{k}\sum_{j \in I_1} t_j \in [0, d]$ and $t_2 := \frac{1}{m}\sum_{j \in I_2} t_j > d$. By Cauchy-Schwarz, $d^2 + k t_1^2 + m t_2^2 \le d^2 + \sum_{j=1}^{D-1} t_j^2 = 1$, so by the Lagrange variance identity applied to the $D$-tuple $(d, t_1,\dots,t_1, t_2,\dots,t_2)$,
+\begin{align*}
+(D - 1) - \Ncal_{A|BC} &= D - \bigl(d + k t_1 + m t_2\bigr)^2 \ge D\bigl(d^2 + k t_1^2 + m t_2^2\bigr) - \bigl(d + k t_1 + m t_2\bigr)^2 \\
+&= k(d - t_1)^2 + m(t_2 - d)^2 + k m(t_2 - t_1)^2 \ge k(1 + m)(d - t_1)^2 \ge 2 k (d - t_1)^2,
+\end{align*}
+using $t_2 > d \ge t_1$ and $m \ge 1$. Combining this with~\eqref{eq:genW-master} and concavity of $\phi_1(d, \cdot)$ on $[0, d]$ gives
+\[
+\Ncal_{A|B} + \Ncal_{A|C} - (D - 1) \le k\Bigl(\phi_1(d, t_1) - 2 d t_1 - 2(d - t_1)^2\Bigr).
+\]
+If $t_1 = 0$ or the bracket $\phi_1(d, t_1) - 2 d t_1 - 2(d - t_1)^2$ is nonpositive, the right-hand side is $\le 0 < \frac{1}{8}$. Otherwise write $t_1 = u d$ with $u \in (0, 1]$ and note that the bracket is positive; since $k t_1^2 + (m+1)d^2 < k t_1^2 + d^2 + m t_2^2 \le 1$ gives $k d^2 < 1/u^2$, it suffices to verify
+\[
+\sqrt{u^4 + 8 u^2} - u^2 - 2 u - 2(1 - u)^2 < \frac{1}{8} u^2 \quad \Longleftrightarrow \quad \sqrt{u^4 + 8 u^2} < \frac{25}{8} u^2 - 2 u + 2.
+\]
+Since $\frac{25}{8} u^2 - 2 u + 2 = \frac{25}{8}(u - \frac{8}{25})^2 + \frac{42}{25} > 0$, squaring both sides and clearing $64$ reduces the inequality to $P_{64}(u) := 561 u^4 - 800 u^3 + 544 u^2 - 512 u + 256 > 0$. By the exact three-square sum-of-squares identity (formalized universally in Lean~4 as \texttt{thm4c\_quartic\_pos\_all\_Q}),
+\begin{equation}\label{eq:sos-561}
+561\, P_{64}(u) = (561 u^2 - 400 u)^2 + 143616(u - 1)^2 + 1568 u^2 > 0 \qquad (\forall u \in \mathbb{R}),
+\end{equation}
+since $u$ and $u - 1$ cannot vanish simultaneously. This proves~\eqref{eq:genW-sum-ceiling} unconditionally for all $D \ge 2$. Finally, substituting $s = \frac{1}{D} - \frac{7}{8 D^2}$ into the symmetric Allen-Meyer formula yields $\Ncal_{A|B} + \Ncal_{A|C} = (D - 1) + \frac{1}{8} - O(D^{-1})$, establishing asymptotic sharpness.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact boundary-layer linear-monogamy excess at $d = 1/\sqrt{2}$, $a = b = \frac{1}{2\sqrt{D-1}}$ (Theorem~\ref{thm:asymptotics}(a)), certified by \texttt{verify/verify\_zero\_float.py}. Both the $(D-1)$-normalized excess and the relative excess decay strictly as $\Theta(D^{-1/2})$ rather than $O(1/D)$, with $\mathrm{Excess}/\sqrt{D-1} \uparrow \sqrt{2}-1 \approx 0.414214$.}
+\label{tab:boundary-layer}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$D$ & $\Ncal_{A|BC}$ & Excess $\Ncal_{A|B}+\Ncal_{A|C}-\Ncal_{A|BC}$ & $\mathrm{Excess}/\sqrt{D-1}$ & $\mathrm{Excess}/(D-1)$ & $\mathrm{Excess}/\Ncal_{A|BC}$ \\
+\midrule
+$3$    & $1.914214$   & $0.147339$  & $0.104185$ & $0.073670$ & $0.076971$ \\
+$4$    & $2.732051$   & $0.267949$  & $0.154701$ & $0.089316$ & $0.098076$ \\
+$5$    & $3.500000$   & $0.372281$  & $0.186141$ & $0.093070$ & $0.106366$ \\
+$10$   & $7.000000$   & $0.772002$  & $0.257334$ & $0.085778$ & $0.110286$ \\
+$50$   & $31.000000$  & $2.412114$  & $0.344588$ & $0.049227$ & $0.077810$ \\
+$200$  & $113.106736$ & $5.349466$  & $0.379214$ & $0.026882$ & $0.047296$ \\
+$1000$ & $530.606961$ & $12.594828$ & $0.398483$ & $0.012607$ & $0.023737$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dimension-Dependence Dichotomy: Isotropic Purifications in \texorpdfstring{$\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$}{C\^{}D x C\^{}D x C\^{}\{D\^{}2\}}}
+
+Whereas Lyu's proof of the He-Vidal quadratic monogamy inequality $\Ncal_{A|B}^2 + \Ncal_{A|C}^2 \le \Ncal_{A|BC}^2$~\cite{Lyu26} holds independently of the auxiliary dimensions $d_B, d_C$, we now show that the Allen-Meyer $2 \times 2 \times 2$ polynomial boundary and the generalized-$W$ sum ceiling $D - 7/8$ are strictly dimension-dependent in $d_C$.
+
+For any $D \ge 2$ and $F \in [1/D, 1]$, set $q := (1 - F)/(D^2 - 1)$ and consider the $D \times D$ isotropic state
+\[
+\rho_{AB}(F) = F\ketbra{\Phi_D^+}{\Phi_D^+} + q\bigl(I_{D^2} - \ketbra{\Phi_D^+}{\Phi_D^+}\bigr) = (F - q)\ketbra{\Phi_D^+}{\Phi_D^+} + q\, I_{D^2}.
+\]
+Its canonical purification on $\Hcal_A \otimes \Hcal_B \otimes (\Hcal_{C_1} \otimes \Hcal_{C_2}) \cong \mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$ is
+\begin{equation}\label{eq:iso-purif}
+\ket{\Psi_{\mathrm{iso}}(D, F)} := \alpha_0\,\ket{\Phi_D^+}_{AB}\ket{\Phi_D^+}_{C_1 C_2} + \beta_0\,\ket{\Phi_D^+}_{A C_1}\ket{\Phi_D^+}_{B C_2}, \qquad \alpha_0 := \sqrt{F} - \sqrt{q},\quad \beta_0 := D\sqrt{q}.
+\end{equation}
+
+\begin{theorem}[Exact Isotropic Purification Negativities and Dimension Dichotomy]\label{thm:isotropic}
+Let $D \ge 2$ and $F \in [1/D, 1]$ with $q = (1 - F)/(D^2 - 1)$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact three-term operator decomposition and closed-form negativities:} The purification $\ket{\Psi_{\mathrm{iso}}(D, F)}$ on $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$ satisfies $\rho_A = I_D / D$ (hence $\Ncal_{A|BC} = D - 1$), $\Ncal_{A|B} = D F - 1$, and
+\begin{equation}\label{eq:iso-nAC}
+\Ncal_{A|C} = D(D - 2)(D + 1) q + \sqrt{1 + 2 D^2 q - D^2(3 D^2 - 4) q^2} - (1 - D^2 q).
+\end{equation}
+\item[(b)] \textbf{Breakdown of the $2 \times 2 \times 2$ Allen-Meyer bound in $\mathbb{C}^2 \otimes \mathbb{C}^2 \otimes \mathbb{C}^4$:} At $D = 2$, maximizing $\Ncal_{A|B} + \Ncal_{A|C}$ over $F \in [1/2, 1]$ attains its unique global maximum at $F_* = (5 + \sqrt{3})/8 \approx 0.841506$, giving
+\begin{equation}\label{eq:iso-d2}
+\Ncal_{A|BC} = 1, \qquad \Ncal_{A|B} + \Ncal_{A|C} = \frac{3\sqrt{3} - 1}{4} \approx 1.0490381057 > \frac{8\sqrt{2} - 4}{7} \approx 1.0448154999,
+\end{equation}
+strictly exceeding both the $2 \times 2 \times 2$ maximally entangled slice bound $\Ncal_{A|B} + \Ncal_{A|C} \le 1$ and the $2 \times 2 \times 2$ global maximum $(8\sqrt{2}-4)/7$ of Allen and Meyer~\cite{AM17}.
+\item[(c)] \textbf{Exceeding the generalized-$W$ ceiling in all large dimensions:} For every $D \ge 2$, $\max_{F \in [1/D, 1]}(\Ncal_{A|B} + \Ncal_{A|C})$ strictly exceeds $\max_{\Rcal_{\mathrm{AM}}(D)}(\Ncal_{A|B} + \Ncal_{A|C})$ (Table~\ref{tab:iso-comparison}); at $F = 2/3$ it strictly exceeds the universal generalized-$W$ ceiling $D - 7/8$ for all $D \ge 11$, and obeys the exact asymptotic limit
+\begin{equation}\label{eq:iso-limit}
+\lim_{D \to \infty}\left[\max_{F \in [1/D, 1]}\bigl(\Ncal_{A|B} + \Ncal_{A|C}\bigr) - (D - 1)\right] = \frac{2}{\sqrt{3}} - 1 \approx 0.1547005384 > \frac{1}{8} = 0.125,
+\end{equation}
+attained at $F \to 2/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Since $\sqrt{\rho_{AB}(F)} = (\sqrt{F} - \sqrt{q})\ketbra{\Phi_D^+}{\Phi_D^+} + \sqrt{q}\,I_{AB}$ applied to $\sum_{i,j=0}^{D-1}\ket{ij}_{AB}\ket{ij}_{C_1 C_2}$ yields~\eqref{eq:iso-purif}, $\Tr_{C_1 C_2}\ketbra{\Psi_{\mathrm{iso}}}{\Psi_{\mathrm{iso}}} = \rho_{AB}(F)$. Thus $\rho_A = \rho_B = I_D / D$, $\Ncal_{A|BC} = D - 1$, and $\rho_{AB}(F)^{T_A} = \frac{F - q}{D}\Fswap + q I_{D^2}$ has negative eigenvalue $q - \frac{F - q}{D} = -\frac{DF - 1}{D(D+1)}$ on the antisymmetric subspace $\Lambda^2(\mathbb{C}^D)$ (dimension $D(D-1)/2$), giving $\Ncal_{A|B} = D F - 1$.
+
+Now trace out $B$ from $\ketbra{\Psi_{\mathrm{iso}}}{\Psi_{\mathrm{iso}}}$ and apply $T_A$. Define the $2D$ unit vectors in $\Hcal_A \otimes \Hcal_{C_1} \otimes \Hcal_{C_2}$:
+\[
+\ket{v_i} := \frac{1}{\sqrt{D}}\sum_{k=0}^{D-1}\ket{i, k, k}, \qquad \ket{u_i} := (\Fswap_{A C_1} \otimes I_{C_2})\ket{v_i} = \frac{1}{\sqrt{D}}\sum_{k=0}^{D-1}\ket{k, i, k} \qquad (0 \le i \le D - 1).
+\]
+Direct computation shows $\braket{v_i}{v_j} = \delta_{ij}$, $\braket{u_i}{u_j} = \delta_{ij}$, and $\braket{v_i}{u_j} = \frac{1}{D}\delta_{ij}$, and evaluating $\Tr_B\ketbra{\Psi_{\mathrm{iso}}}{\Psi_{\mathrm{iso}}}$ followed by $T_A$ yields the exact three-term operator identity
+\begin{equation}\label{eq:iso-3term}
+\rho_{AC}^{T_A} = \frac{\alpha_0^2}{D}\sum_{i=0}^{D-1}\ketbra{v_i}{v_i} + \frac{\alpha_0 \beta_0}{D}\sum_{i=0}^{D-1}\bigl(\ketbra{v_i}{u_i} + \ketbra{u_i}{v_i}\bigr) + q\,(\Fswap_{A C_1} \otimes I_{C_2}).
+\end{equation}
+The $D$ two-dimensional subspaces $\mathcal{W}_i := \mathrm{span}\{\ket{v_i}, \ket{u_i}\}$ are pairwise orthogonal and each is invariant under both $\Fswap_{A C_1} \otimes I_{C_2}$ (which exchanges $\ket{v_i} \leftrightarrow \ket{u_i}$) and $\rho_{AC}^{T_A}$, carrying identical $2 \times 2$ restrictions with eigenvalues $\lambda_+ \ge \lambda_-$. On $\mathcal{W}^\perp := (\bigoplus_{i=0}^{D-1}\mathcal{W}_i)^\perp$, the first two terms of~\eqref{eq:iso-3term} vanish identically, so $\rho_{AC}^{T_A}|_{\mathcal{W}^\perp} = q(\Fswap_{A C_1} \otimes I_{C_2})|_{\mathcal{W}^\perp}$. Because $\mathcal{W}_i = \mathrm{span}\{\ket{v_i} + \ket{u_i}\} \oplus \mathrm{span}\{\ket{v_i} - \ket{u_i}\}$ contributes exactly one vector to $\mathrm{Sym}^2(A C_1) \otimes C_2$ and one vector to $\Lambda^2(A C_1) \otimes C_2$ for each $i$, the orthogonal complement $\mathcal{W}^\perp$ decomposes into:
+\begin{itemize}
+\item eigenvalue $+q$ on $\bigl(\mathrm{Sym}^2(A C_1)\otimes C_2\bigr) \cap \mathcal{W}^\perp$, of dimension $\frac{D^2(D+1)}{2} - D = \frac{D(D-1)(D+2)}{2}$;
+\item eigenvalue $-q$ on $\bigl(\Lambda^2(A C_1)\otimes C_2\bigr) \cap \mathcal{W}^\perp$, of dimension $\frac{D^2(D-1)}{2} - D = \frac{D(D-2)(D+1)}{2}$.
+\end{itemize}
+To determine the remaining two eigenvalues $\lambda_+, \lambda_-$ (each of multiplicity $D$), use the two invariant traces $\Tr(\rho_{AC}^{T_A}) = 1$ and $\Tr\bigl((\rho_{AC}^{T_A})^2\bigr) = \Tr(\rho_{AC}^2) = \Tr(\rho_B^2) = 1/D$:
+\begin{align*}
+D(\lambda_+ + \lambda_-) + D^2 q &= 1 \implies \lambda_+ + \lambda_- = \frac{1}{D} - D q, \\
+D(\lambda_+^2 + \lambda_-^2) + D(D^2 - 2) q^2 &= \frac{1}{D} \implies \lambda_+^2 + \lambda_-^2 = \frac{1}{D^2} - (D^2 - 2) q^2.
+\end{align*}
+Hence $(\lambda_+ - \lambda_-)^2 = 2(\lambda_+^2 + \lambda_-^2) - (\lambda_+ + \lambda_-)^2 = \frac{1}{D^2} + 2 q - (3 D^2 - 4) q^2$, and the product identity $\lambda_+ \lambda_- = -q(1 - (D^2 - 1)q) = -q F \le 0$ (formalized in Lean~4 as \texttt{thm5\_isotropic\_det\_eq}) guarantees $\lambda_- \le 0 \le \lambda_+$ for all $F \in [0, 1]$. Summing twice the magnitudes of all negative eigenvalues gives $\Ncal_{A|C} = 2 D(-\lambda_-) + D(D-2)(D+1)q$, which is~\eqref{eq:iso-nAC}.
+
+\emph{Part (b).} Setting $D = 2$ in~\eqref{eq:iso-nAC} gives $q = (1 - F)/3$ and $\Ncal_{A|B} + \Ncal_{A|C} = (2F - 1) + \sqrt{1 + 8q - 32q^2} - (1 - 4q)$. Differentiating with respect to $F$ yields the unique stationary point $F_* = (5 + \sqrt{3})/8 \in (1/2, 1)$, where $\Ncal_{A|B} + \Ncal_{A|C} = (3\sqrt{3}-1)/4$. The strict separation $(3\sqrt{3}-1)/4 > (8\sqrt{2}-4)/7$ reduces to $21\sqrt{3} + 9 > 32\sqrt{2}$, then $378\sqrt{3} > 644$, and finally $378^2 \cdot 3 = 428652 > 414736 = 644^2$ (formalized as \texttt{thm5\_d2\_beats\_am2\_cert}; the rational witness $F = 21/25$ already yields $\Ncal_{A|B} + \Ncal_{A|C} \approx 1.049034 > 1.044816$ in \texttt{verify\_zero\_float.py}).
+
+\emph{Part (c).} First, set $F = 2/3$, so $q = \frac{1}{3(D^2 - 1)}$. Collecting the rational terms of $\Ncal_{A|B} + \Ncal_{A|C} - (D - 7/8)$ gives
+\[
+L(D) := \Bigl(\frac{2}{3}D - 1\Bigr) + D(D-2)(D+1)q - (1 - D^2 q) - \Bigl(D - \frac{7}{8}\Bigr) = -\frac{27 D^2 + 8 D - 27}{24(D^2 - 1)} < 0,
+\]
+while the radical argument in~\eqref{eq:iso-nAC} simplifies to $R_*(D) := 1 + 2 D^2 q - D^2(3 D^2 - 4)q^2 = \frac{12 D^4 - 20 D^2 + 9}{9(D^2 - 1)^2}$. Comparing $R_*(D)$ with $L(D)^2$ yields the exact identity (formalized universally for all $D \ge 11$ in Lean~4 as \texttt{thm5\_f23\_beats\_genW\_all\_D11})
+\[
+R_*(D) - L(D)^2 = \frac{13 D^2 - 144 D + 51}{192(D^2 - 1)} = \frac{13(D - 11)^2 + 142(D - 11) + 40}{192(D^2 - 1)} > 0 \qquad (\forall D \ge 11).
+\]
+Hence $\sqrt{R_*(D)} > -L(D)$, proving $\Ncal_{A|B} + \Ncal_{A|C} > D - 7/8$ at $F = 2/3$ for all $D \ge 11$. Together with Theorem~\ref{thm:asymptotics}(c), this automatically implies $\max_F(\Ncal_{A|B}+\Ncal_{A|C}) > \max_{\Rcal_{\mathrm{AM}}(D)}(\Ncal_{A|B}+\Ncal_{A|C})$ for all $D \ge 11$. For each remaining finite dimension $D \in \{2, 3, \dots, 10\}$, \texttt{verify/verify\_zero\_float.py} certifies an explicit rational threshold $M_D \in \mathbb{Q}$ and rational fidelity $F_D \in \mathbb{Q}$ such that the upper-branch Allen-Meyer quadratic $\bigl(M_D - (D-1)(D-3)s\bigr)^2 - (D-1)^2(s^2 + 8 s(1 - (D-1)s))$ has strictly negative discriminant (proving $\max_{\Rcal_{\mathrm{AM}}(D)}(\Ncal_{A|B}+\Ncal_{A|C}) < M_D$) while $\Ncal_{A|B}+\Ncal_{A|C} > M_D$ at $F = F_D$.
+
+Finally, writing $x := 1 - F \in [0, 1 - 1/D]$ so $q = x/(D^2 - 1) = x/D^2 + O(D^{-4})$,~\eqref{eq:iso-nAC} expands as
+\[
+\Ncal_{A|B} + \Ncal_{A|C} - (D - 1) = \sqrt{1 + 2 x - 3 x^2} - 1 + O(D^{-1})
+\]
+uniformly for $x \in [0, 1 - 1/D]$. Since $1 + 2 x - 3 x^2 = \frac{4}{3} - 3(x - \frac{1}{3})^2$ attains its unique maximum $\frac{4}{3}$ at $x = \frac{1}{3}$ ($F = \frac{2}{3}$), we obtain~\eqref{eq:iso-limit}, with $\frac{2}{\sqrt{3}} - 1 > \frac{1}{8}$ verified by $16^2 = 256 > 243 = 9^2 \cdot 3$ (\texttt{thm5\_asymptotic\_beats\_genW\_cert}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of the maximum pairwise negativity excess $\max(\Ncal_{A|B} + \Ncal_{A|C}) - (D - 1)$ between the Allen-Meyer / generalized-$W$ class in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^D$ (Theorem~\ref{thm:asymptotics}(c), bounded strictly by $1/8 = 0.125$) and the isotropic purification $\ket{\Psi_{\mathrm{iso}}(D, F)} \in \mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$ (Theorem~\ref{thm:isotropic}, converging to $2/\sqrt{3}-1 \approx 0.154701$). Columns 2 to 5 are 60-digit exact values from \texttt{verify/hp\_check.py}; columns 6 to 7 are rational-fidelity lower bounds certified by \texttt{verify/verify\_zero\_float.py}.}
+\label{tab:iso-comparison}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$D$ & AM max $-(D{-}1)$ & $F_*$ (opt.) & Iso max $-(D{-}1)$ & Gap (Iso $-$ AM) & Cert.\ $F \in \mathbb{Q}$ & Cert.\ Iso $-(D{-}1) \ge$ \\
+\midrule
+$2$    & $+0.044815$ & $0.841506$ & $+0.049038$ & $+0.004223$ & $21/25$ & $+0.04903417$ \\
+$3$    & $+0.065591$ & $0.786052$ & $+0.074470$ & $+0.008879$ & $4/5$   & $+0.07418449$ \\
+$4$    & $+0.077728$ & $0.757503$ & $+0.090035$ & $+0.012306$ & $3/4$   & $+0.08995677$ \\
+$5$    & $+0.085719$ & $0.740036$ & $+0.100541$ & $+0.014823$ & $3/4$   & $+0.10040679$ \\
+$10$   & $+0.103665$ & $0.704161$ & $+0.124818$ & $+0.021152$ & $2/3$   & $+0.12297771$ \\
+$50$   & $+0.120405$ & $0.674321$ & $+0.148184$ & $+0.027780$ & $2/3$   & $+0.14810821$ \\
+$200$  & $+0.123834$ & $0.668588$ & $+0.153043$ & $+0.029209$ & $2/3$   & $+0.15303864$ \\
+$1000$ & $+0.124766$ & $0.667051$ & $+0.154368$ & $+0.029602$ & $2/3$   & $+0.15436739$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_asymptotics_and_isotropic.pdf}
+\caption{Large-dimension asymptotics and dimension-dependence dichotomy (Theorems~\ref{thm:asymptotics} and~\ref{thm:isotropic}). (a)~Linear-monogamy excess scaled by $1/\sqrt{D-1}$ along the boundary layer $d = 1/\sqrt{2}$, converging to the sharp generalized-$W$ ceiling $\sqrt{2}-1 \approx 0.414214$, in contrast with the $O(1/\sqrt{D})$ decay of fixed-bulk scaling ($d = 2/\sqrt{D}$). (b)~Comparison of $\max(\Ncal_{A|B}+\Ncal_{A|C})-(D-1)$ between the generalized-$W$ class (strictly bounded by $1/8$) and isotropic purifications in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$ (approaching $2/\sqrt{3}-1 \approx 0.154701$).}
+\label{fig:asymptotics}
+\end{figure}
+
+\section{Conclusion}
+
+We have resolved the Allen-Meyer achievable-negativity framework~\cite{AM17} across all local dimensions $D \ge 2$. First, Theorem~\ref{thm:am-region} supplies the first complete algebraic characterization of the Allen-Meyer region $\Rcal_{\mathrm{AM}}(D)$, rigorously establishing $c = 0$ upper-branch dominance and the finite boundary slope $S_{\mathrm{AM}}(D, N_0)$. Second, Theorem~\ref{thm:disproof} unconditionally disproves the achievable-set conjecture in every dimension $D \ge 3$ by breaking $S_{D-1}$ mode symmetry: our two-block four-parameter family drives both the boundary slope and the violation ratio $\Ncal_{A|C}/\Ncal_{A|C}^{\mathrm{AM}}$ to $+\infty$ on every slice $N_0 \in (0, D-2]$ and sustains a persistent $\Theta(1)$ absolute violation across all tested dimensions up to $D = 100$. Third, Theorem~\ref{thm:phase-transition} derives the exact spectral law for asymmetric boundary slopes and certifies strict violations extending into $N_0 > D - 2$. Fourth, Theorem~\ref{thm:asymptotics} refutes the $O(1/D)$ linear-monogamy convergence rate via the $d = 1/\sqrt{2}$ boundary layer (exhibiting exact $\Theta(D^{-1/2})$ normalized excess) while proving the matching sharp upper bound $\Ncal_{A|B} + \Ncal_{A|C} \le \Ncal_{A|BC} + (\sqrt{2}-1)\sqrt{D-1}$ and the universal ceiling $\Ncal_{A|B} + \Ncal_{A|C} < D - 7/8$ over the entire $(2D-1)$-parameter generalized-$W$ class. Finally, Theorem~\ref{thm:isotropic} reveals a sharp dimension-dependence dichotomy: unlike the dimension-independent He-Vidal quadratic bound~\cite{Lyu26}, both the $2 \times 2 \times 2$ Allen-Meyer polynomial bound and the $D - 7/8$ generalized-$W$ ceiling are strictly violated by canonical purifications of isotropic states in $\mathbb{C}^D \otimes \mathbb{C}^D \otimes \mathbb{C}^{D^2}$.
+
+\appendix
+
+\section{Reproducibility, Verification Architecture, and Exact Scope Separation}
+
+All numerical, symbolic, and formal artifacts accompanying this paper are publicly available in the companion MIT-licensed repository (\texttt{allen-meyer-negativity-resolution}). To ensure complete auditability and strict separation between exact rational certificates, high-precision numerical cross-checks, and machine-checked formal proofs, Table~\ref{tab:verification-scope} delineates the exact verification coverage of each layer.
+
+\begin{table}[ht]
+\centering
+\caption{Exact verification coverage across the four independent verification layers of the companion repository.}
+\label{tab:verification-scope}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{8.7cm} @{}}
+\toprule
+Layer / Script & Arithmetic / Engine & Exact Scope Verified \\
+\midrule
+\texttt{verify/}\allowbreak\texttt{verify\_zero\_float.py} & Pure \texttt{int}, \texttt{isqrt}, \texttt{Fraction}; AST $(0,0,0)$ & Exact $\mathbb{Q}$ identities of Thm.~\ref{thm:am-region}; directed-rounding rational-interval certifications of all Table~\ref{tab:disproof-witnesses} (Panels A and B), Table~\ref{tab:upper-regime} (Cols.\ 2 to 8), Table~\ref{tab:boundary-layer}, and Table~\ref{tab:iso-comparison} (Cols.\ 6 to 7) entries; quadratic discriminant for all $D \in [2, 500]$; SOS identity~\eqref{eq:sos-561}; exact rational separation $\mathrm{AM}_{\max} < M_D < \mathrm{Iso}(D, F_D)$ for all $D \in \{2,\dots,10\}$ and $F = 2/3$ exceeding $D - 7/8$ for $D \ge 11$. \\
+\addlinespace
+\texttt{verify/}\allowbreak\texttt{hp\_check.py} & 60-digit \texttt{mpmath} + \texttt{numpy} dense \texttt{eigvalsh} & Independent 60-digit recomputation of all Table~\ref{tab:disproof-witnesses} witnesses; direct dense $D^2 \times D^2$ partial-transpose eigendecomposition cross-check of Thm.~\ref{thm:disproof}(a) for $D \in \{3,4,5,6\}$ (max error $2.22 \times 10^{-15}$); direct dense $D^3 \times D^3$ cross-check of Thm.~\ref{thm:isotropic}(a) for $D \in \{2,3,4\}$ (max error $1.78 \times 10^{-15}$); Table~\ref{tab:upper-regime} numerical two-block thresholds $N_*(D)$; Table~\ref{tab:iso-comparison} (Cols.\ 2 to 5) exact 60-digit maxima. \\
+\addlinespace
+\texttt{tests/}\allowbreak\texttt{test\_all.py} & \texttt{pytest -W error} & AST $(0,0,0)$ audit of \texttt{verify\_zero\_float.py}; dense cross-checks; adversarial negative controls (3-qubit satisfaction of the Allen-Meyer $2 \times 2 \times 2$ bound; $c > 0$ upper-branch shrinkage and lower-branch $\Ncal_{A|B}+\Ncal_{A|C} \le N_0$; block-formula breakdown under non-orthogonal perturbation); automated TeX-to-manifest parity check via \texttt{verify/check\_tex\_parity.py}. \\
+\addlinespace
+\texttt{lean/AllenMeyer}\allowbreak\texttt{Negativity/}\allowbreak\texttt{Core.lean} & Lean~4.36.0 pure-\texttt{Init}, \texttt{-Dwarning}\allowbreak\texttt{AsError=true} & 17 machine-checked theorems over \texttt{Int} with zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide} and standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (verified by \texttt{AuditAxioms.lean}): Thm.~\ref{thm:am-region} identities~\eqref{eq:diag-dom}, \eqref{eq:lower-sos}, \eqref{eq:branch-comp}; Thm.~\ref{thm:asymptotics}(b) Minkowski algebraic core; Thm.~\ref{thm:asymptotics}(c) universal all-$D \ge 2$ quadratic strict positivity~\eqref{eq:quad-78} and universal SOS positivity~\eqref{eq:sos-561}; Thm.~\ref{thm:isotropic} determinant identity $\lambda_+\lambda_- = -q F$, integer separation certificates for $D=2$ and $D \to \infty$, and universal $F = 2/3$ positivity for all $D \ge 11$. Real-analytic square roots, partial-transpose spectra, and interval bisections are verified by the Python layers rather than Lean. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproduction commands.} Starting from the repository root, all verification layers and figures reproduce deterministically via:
+\begin{verbatim}
+python verify/verify_zero_float.py
+python verify/hp_check.py
+python verify/check_tex_parity.py
+python figures/make_figures.py
+pytest -W error tests/test_all.py
+cd lean && lake build && lake env lean AuditAxioms.lean
+\end{verbatim}
+
+\begin{thebibliography}{15}
+
+\bibitem{AM17}
+G.~W.~Allen and D.~A.~Meyer,
+\emph{Polynomial Monogamy Relations for Entanglement Negativity},
+Phys.\ Rev.\ Lett.\ \textbf{118}, 080402 (2017); arXiv:1502.04807.
+
+\bibitem{Lyu26}
+L.~Lyu,
+\emph{Quantum Negativity Is Monogamous},
+arXiv:2611.40361 (2026).
+
+\bibitem{HV15}
+H.~He and G.~Vidal,
+\emph{Disentangling theorem and monogamy for entanglement negativity},
+Phys.\ Rev.\ A \textbf{91}, 012339 (2015).
+
+\bibitem{CKW00}
+V.~Coffman, J.~Kundu, and W.~K.~Wootters,
+\emph{Distributed entanglement},
+Phys.\ Rev.\ A \textbf{61}, 052306 (2000).
+
+\bibitem{OV06}
+T.~J.~Osborne and F.~Verstraete,
+\emph{General Monogamy Inequality for Bipartite Qubit Entanglement},
+Phys.\ Rev.\ Lett.\ \textbf{96}, 220503 (2006).
+
+\bibitem{OF07}
+Y.-C.~Ou and H.~Fan,
+\emph{Monogamy inequality in terms of negativity for three-qubit states},
+Phys.\ Rev.\ A \textbf{75}, 062308 (2007).
+
+\bibitem{Ou07}
+Y.-C.~Ou,
+\emph{Violation of monogamy inequality for higher-dimensional objects},
+Phys.\ Rev.\ A \textbf{75}, 034305 (2007).
+
+\bibitem{KDS09}
+J.~S.~Kim, A.~Das, and B.~C.~Sanders,
+\emph{Entanglement monogamy of multipartite higher-dimensional quantum systems using convex-roof extended negativity},
+Phys.\ Rev.\ A \textbf{79}, 012329 (2009).
+
+\bibitem{VW02}
+G.~Vidal and R.~F.~Werner,
+\emph{Computable measure of entanglement},
+Phys.\ Rev.\ A \textbf{65}, 032314 (2002).
+
+\bibitem{Acin00}
+A.~Acin, A.~Andrianov, L.~Costa, E.~Jane, J.~I.~Latorre, and R.~Tarrach,
+\emph{Generalized Schmidt Decomposition and Classification of Three-Quantum-Bit States},
+Phys.\ Rev.\ Lett.\ \textbf{85}, 1560 (2000).
+
+\bibitem{Rana13}
+S.~Rana,
+\emph{Negative eigenvalues of partial transposition of arbitrary bipartite states},
+Phys.\ Rev.\ A \textbf{87}, 054301 (2013).
+
+\end{thebibliography}
+
+\end{document}

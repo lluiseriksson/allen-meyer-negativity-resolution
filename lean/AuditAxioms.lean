@@ -1,0 +1,19 @@
+import AllenMeyerNegativity
+
+#print axioms AllenMeyerNegativity.thm1a_diagonal_dominance_eq
+#print axioms AllenMeyerNegativity.thm1a_diagonal_dominance_pos
+#print axioms AllenMeyerNegativity.thm1a_cubic_shift_eq
+#print axioms AllenMeyerNegativity.thm1b_lower_branch_homog_eq
+#print axioms AllenMeyerNegativity.thm1b_lower_branch_homog_nonneg
+#print axioms AllenMeyerNegativity.thm1b_branch_comparison_eq
+#print axioms AllenMeyerNegativity.thm1b_upper_branch_nonpos_diff
+#print axioms AllenMeyerNegativity.thm4b_minkowski_core
+#print axioms AllenMeyerNegativity.thm4c_quadratic_completed_square
+#print axioms AllenMeyerNegativity.thm4c_quadratic_pos_all_D
+#print axioms AllenMeyerNegativity.thm4c_quartic_sos_eq
+#print axioms AllenMeyerNegativity.thm4c_quartic_pos_all_Q
+#print axioms AllenMeyerNegativity.thm5_isotropic_det_eq
+#print axioms AllenMeyerNegativity.thm5_d2_beats_am2_cert
+#print axioms AllenMeyerNegativity.thm5_asymptotic_beats_genW_cert
+#print axioms AllenMeyerNegativity.thm5_f23_rad_minus_lin_sq_eq
+#print axioms AllenMeyerNegativity.thm5_f23_beats_genW_all_D11

@@ -1,0 +1,69 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Run zero-float exact verifier
+        run: python verify/verify_zero_float.py
+      - name: Run 60-digit mpmath and dense matrix cross-check
+        run: python verify/hp_check.py
+      - name: Verify LaTeX table parity against manifests
+        run: python verify/check_tex_parity.py
+      - name: Run pytest with warnings as errors
+        run: pytest -W error -v tests/test_all.py
+
+  lean4-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify zero sorry/admit/native_decide in Lean sources
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          forbidden = re.compile(r"\b(sorry|admit|native_decide)\b")
+          bad = []
+          for p in pathlib.Path("lean").rglob("*.lean"):
+              for idx, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                  code = line.split("--", 1)[0]
+                  if forbidden.search(code):
+                      bad.append(f"{p}:{idx}: {line}")
+          if bad:
+              print("Forbidden Lean tokens found:\n" + "\n".join(bad))
+              sys.exit(1)
+          print("LEAN_HYGIENE_PASS: zero sorry/admit/native_decide")
+          PY
+      - name: Build Lean 4 library and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean | tee axioms.log
+          python3 - <<'PY'
+          import pathlib, re, sys
+          log = pathlib.Path("axioms.log").read_text(encoding="utf-8")
+          lines = [l for l in log.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
+          assert len(lines) == 17, f"Expected 17 audited theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for l in lines:
+              m = re.search(r"depends on axioms: \[(.*)\]", l)
+              if m:
+                  used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                  assert used <= allowed, f"Disallowed axiom in: {l}"
+          print(f"AXIOM_AUDIT_PASS: all {len(lines)} theorems use axioms <= {{propext, Quot.sound}}")
+          PY

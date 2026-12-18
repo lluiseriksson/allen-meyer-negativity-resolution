@@ -15,6 +15,27 @@ import os
 import sys
 
 
+
+def frac_to_sci(x: Fraction, sig_digits: int = 7) -> str:
+    """Format a positive Fraction in scientific notation with `sig_digits` significant digits (pure int)."""
+    assert x > 0
+    num, den = x.numerator, x.denominator
+    e = 0
+    while num < den:
+        num *= 10
+        e -= 1
+    while num >= 10 * den:
+        den *= 10
+        e += 1
+    scale = 10 ** (sig_digits - 1)
+    q = (num * scale * 2 + den) // (2 * den)
+    if q >= 10 * scale:
+        q //= 10
+        e += 1
+    s = str(q).zfill(sig_digits)
+    return f"{s[0]}.{s[1:]}e{e:+d}"
+
+
 def isqrt_interval(x: Fraction, bits: int = 120) -> tuple[Fraction, Fraction]:
     """Return exact rational interval (lo, hi) with lo <= sqrt(x) <= hi, x >= 0."""
     if x < 0:
@@ -263,6 +284,8 @@ def verify_theorem2_witnesses() -> dict:
             "nABC": frac_to_dec((nABC_iv[0] + nABC_iv[1]) / 2, 10),
             "nAC": frac_to_dec((nAC_iv[0] + nAC_iv[1]) / 2, 14),
             "nAC_AM": frac_to_dec((am_iv[0] + am_iv[1]) / 2, 14),
+            "nAC_sci": frac_to_sci((nAC_iv[0] + nAC_iv[1]) / 2, 7),
+            "nAC_AM_sci": frac_to_sci((am_iv[0] + am_iv[1]) / 2, 7),
             "ratio_lo": frac_to_dec(ratio_lo, 6, "floor"),
             "ratio_hi": frac_to_dec(ratio_hi, 6, "ceil"),
         })
@@ -297,7 +320,18 @@ def verify_theorem2_witnesses() -> dict:
             "ratio_lo": frac_to_dec(ratio_lo, 4, "floor"),
         })
 
-    return {"status": "PASS", "ratio_witnesses": ratio_rows, "abs_witnesses": abs_rows}
+    rt13 = isqrt_interval(Fraction(13), 120)
+    rt3 = isqrt_interval(Fraction(3), 120)
+    lim_lo = (Fraction(845) + 30 * rt13[0] - 540 * rt3[1]) / 3600
+    lim_hi = (Fraction(845) + 30 * rt13[1] - 540 * rt3[0]) / 3600
+    assert lim_lo > Fraction(496, 100000), f"Expected limit > 0.00496, got {lim_lo}"
+    return {
+        "status": "PASS",
+        "ratio_witnesses": ratio_rows,
+        "abs_witnesses": abs_rows,
+        "analytic_theta1_limit_lo": frac_to_dec(lim_lo, 10, "floor"),
+        "analytic_theta1_limit_hi": frac_to_dec(lim_hi, 10, "ceil"),
+    }
 
 
 def verify_theorem3_upper_regime() -> dict:

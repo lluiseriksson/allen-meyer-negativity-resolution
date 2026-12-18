@@ -296,4 +296,37 @@ theorem thm5_f23_beats_genW_all_D11 (D : Int) (hD : 11 ≤ D) :
     omega
   exact Int.mul_pos (Int.mul_pos (by decide) h1) h2
 
+
+set_option linter.unusedSimpArgs false in
+/-- **Theorem 1 — Stationary-Point Polynomial Identity.**
+Squaring `(D - 2)*sqrt(s*(1 - (D - 1)*s)) = 2*(D - 1)*s - 1` yields
+`(2*(D - 1)*s - 1)^2 - (D - 2)^2*s*(1 - (D - 1)*s) = (1 - D*s)*(1 - D*(D - 1)*s)`
+(homogenized with denominator `q`). -/
+theorem thm1_stationary_poly_eq (D s q : Int) :
+    (2 * (D - 1) * s - q) * (2 * (D - 1) * s - q)
+      - (D - 2) * (D - 2) * s * (q - (D - 1) * s)
+      = (q - D * s) * (q - D * (D - 1) * s) := by
+  zring
+
+set_option linter.unusedSimpArgs false in
+/-- **Theorem 4(c) — Exact Concavity Radicand Certificate (`48 d^4 t^4`).** -/
+theorem thm4c_phi1_concavity_cert_eq (d t : Int) :
+    (64 * d * d * d * d + 16 * d * d * t * t + t * t * t * t)
+      * (64 * d * d * d * d + 16 * d * d * t * t + t * t * t * t)
+      - (12 * d * d + t * t) * (12 * d * d + t * t) * t * t * (t * t + 8 * d * d)
+      = 4096 * d * d * d * d * d * d * d * d
+        + 896 * d * d * d * d * d * d * t * t
+        + 48 * d * d * d * d * t * t * t * t := by
+  zring
+
+/-- **Theorem 5(c) — Integer Core of All-`D >= 2` Denominator Separation.**
+Since `4*D*(D+2) > (2*D+1)^2` for `D >= 1`, `sqrt(D*(D+2)) > D + 1/2`, and
+`11^2 = 121 > 108 = 36*3` yields `2*(5 - 2*sqrt(3)) > 2*sqrt(3) - 1`. -/
+theorem thm5_allD_sqrt_lower_sq (D : Int) (hD : 2 ≤ D) :
+    (2 * D + 1) * (2 * D + 1) < 4 * D * (D + 2) := by
+  have heq : 4 * D * (D + 2) - (2 * D + 1) * (2 * D + 1) = 4 * D - 1 := by zring
+  omega
+
+theorem thm5_allD_denom_const_cert : 36 * 3 < 11 * 11 := by decide
+
 end AllenMeyerNegativity

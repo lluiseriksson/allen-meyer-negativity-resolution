@@ -18,9 +18,9 @@ Companion verification and formalization repository for the paper resolving both
 |---|---|---|
 | `verify/verify_zero_float.py` | Pure `int`, `isqrt`, `Fraction` (AST `(0,0,0)`) | Exact rational identities, directed-rounding interval witnesses (Tables 1, 2, 3, 4), quadratic discriminants (`D in [2, 500]`), SOS identity, and `D in {2..10}` exact rational separations |
 | `verify/hp_check.py` | 60-digit `mpmath` + dense `numpy.linalg.eigvalsh` | 60-digit recomputation, dense `D^2 x D^2` and `D^3 x D^3` partial-transpose cross-checks, numerical two-block thresholds `N_*(D)`, Table 4 exact maxima |
-| `verify/check_tex_parity.py` | Automated LaTeX table parser | Digit-for-digit parity of all 34 table rows (206 numeric cells) in `paper/main.tex` against manifests |
+| `verify/check_tex_parity.py` | Automated LaTeX table parser | Digit-for-digit parity of all 34 table rows (230 numeric cells) in `paper/main.tex` against manifests |
 | `tests/test_all.py` | `pytest -W error` | AST `(0,0,0)` audit, script suite, dense cross-checks, adversarial negative controls |
-| `lean/AllenMeyerNegativity/Core.lean` | Lean 4.36.0 pure `Init`, `-DwarningAsError=true` | 17 machine-checked theorems over `Int` with zero `sorry`/`admit`/`native_decide` and standard axioms subset of `{propext, Quot.sound}` (`AuditAxioms.lean`) |
+| `lean/AllenMeyerNegativity/Core.lean` | Lean 4.36.0 pure `Init`, `-DwarningAsError=true` | 21 machine-checked theorems over `Int` with zero `sorry`/`admit`/`native_decide` and standard axioms subset of `{propext, Quot.sound}` (`AuditAxioms.lean`) |
 
 ### Commands
 

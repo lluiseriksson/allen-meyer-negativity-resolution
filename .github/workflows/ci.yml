@@ -59,7 +59,7 @@ jobs:
           import pathlib, re, sys
           log = pathlib.Path("axioms.log").read_text(encoding="utf-8")
           lines = [l for l in log.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
-          assert len(lines) == 17, f"Expected 17 audited theorems, got {len(lines)}"
+          assert len(lines) == 21, f"Expected 21 audited theorems, got {len(lines)}"
           allowed = {"propext", "Quot.sound"}
           for l in lines:
               m = re.search(r"depends on axioms: \[(.*)\]", l)

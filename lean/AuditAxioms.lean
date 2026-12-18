@@ -17,3 +17,7 @@ import AllenMeyerNegativity
 #print axioms AllenMeyerNegativity.thm5_asymptotic_beats_genW_cert
 #print axioms AllenMeyerNegativity.thm5_f23_rad_minus_lin_sq_eq
 #print axioms AllenMeyerNegativity.thm5_f23_beats_genW_all_D11
+#print axioms AllenMeyerNegativity.thm1_stationary_poly_eq
+#print axioms AllenMeyerNegativity.thm4c_phi1_concavity_cert_eq
+#print axioms AllenMeyerNegativity.thm5_allD_sqrt_lower_sq
+#print axioms AllenMeyerNegativity.thm5_allD_denom_const_cert

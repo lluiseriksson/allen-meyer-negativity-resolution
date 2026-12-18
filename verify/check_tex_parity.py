@@ -90,11 +90,11 @@ def main() -> int:
         assert cells[3] == ref["nABC"], (D, cells[3], ref["nABC"])
         # Scientific notation 7 sig digits parity against exact manifest decimals
         nAC_tex = parse_sci_to_decimal(cells[4])
-        nAC_ref = Decimal(ref["nAC"])
-        assert abs(nAC_tex - nAC_ref) <= Decimal("1e-12") + Decimal("1e-6") * nAC_ref, (D, nAC_tex, nAC_ref)
+        nAC_ref = Decimal(ref["nAC_sci"])
+        assert nAC_tex == nAC_ref, (D, cells[4], ref["nAC_sci"])
         nAC_am_tex = parse_sci_to_decimal(cells[5])
-        nAC_am_ref = Decimal(ref["nAC_AM"])
-        assert abs(nAC_am_tex - nAC_am_ref) <= Decimal("1e-13") + Decimal("1e-5") * nAC_am_ref, (D, nAC_am_tex, nAC_am_ref)
+        nAC_am_ref = Decimal(ref["nAC_AM_sci"])
+        assert nAC_am_tex == nAC_am_ref, (D, cells[5], ref["nAC_AM_sci"])
         assert cells[6] == f"{ref['ratio_lo']}x", (D, cells[6], ref["ratio_lo"])
 
     abs_by_d = {row["D"]: row for row in zf["theorem2"]["abs_witnesses"]}
@@ -102,11 +102,14 @@ def main() -> int:
         D = int(cells[0])
         ref = abs_by_d[D]
         assert cells[1] == f"({ref['k']},{ref['m']})", (D, cells[1])
-        assert cells[2] == ref["nABC"], (D, cells[2], ref["nABC"])
-        assert cells[3] == ref["nAB"], (D, cells[3], ref["nAB"])
-        assert cells[4] == ref["nAC"], (D, cells[4], ref["nAC"])
-        assert cells[5] == ref["nAC_AM"], (D, cells[5], ref["nAC_AM"])
-        assert cells[6] == f"+{ref['excess_lo']}", (D, cells[6], ref["excess_lo"])
+        assert cells[2] == ref["b2"], (D, cells[2], ref["b2"])
+        assert cells[3] == ref["beta2"], (D, cells[3], ref["beta2"])
+        assert cells[4] == ref["alpha2"], (D, cells[4], ref["alpha2"])
+        assert cells[5] == ref["nABC"], (D, cells[5], ref["nABC"])
+        assert cells[6] == ref["nAB"], (D, cells[6], ref["nAB"])
+        assert cells[7] == ref["nAC"], (D, cells[7], ref["nAC"])
+        assert cells[8] == ref["nAC_AM"], (D, cells[8], ref["nAC_AM"])
+        assert cells[9] == f"+{ref['excess_lo']}", (D, cells[9], ref["excess_lo"])
 
     # Table 2: Upper-regime witnesses (4 rows)
     t2_rows = extract_table_rows(tex, "tab:upper-regime")
@@ -160,7 +163,7 @@ def main() -> int:
     assert zf["theorem5"]["am2_global_ceiling"] in tex
     assert zf["theorem5"]["asymptotic_limit_2_over_sqrt3_minus_1"] in tex
 
-    print("TEX_PARITY_ALL_PASS | 34 table rows (206 numeric cells) + branding + prose verified")
+    print("TEX_PARITY_ALL_PASS | 34 table rows (230 numeric cells) + branding + prose verified")
     return 0
 
 

@@ -89,11 +89,29 @@ def make_fig1(out_dir: str, zf: dict):
     ax1.grid(True, which="both", alpha=0.25)
     ax1.legend(loc="upper left", frameon=True, framealpha=0.92)
 
-    # Panel B: Persistent Theta(1) absolute excess across D = 3..100 from certified witnesses
+    # Panel B: Certified witnesses + analytic all-D balanced-split sequence (D=5..100) + exact asymptote
     Ds = [r["D"] for r in zf["theorem2"]["abs_witnesses"]]
     excs = [float(r["excess_lo"]) for r in zf["theorem2"]["abs_witnesses"]]
-    ax2.semilogx(Ds, excs, "o-", color="#1b7837", markersize=5.5, label=r"Certified excess $\mathcal{N}_{A|C} - \mathcal{N}_{A|C}^{\mathrm{AM}}$")
-    ax2.axhline(0.0, color="#666666", linestyle="--", linewidth=1.0)
+    Ds_an = [5, 6, 8, 10, 14, 20, 30, 50, 75, 100]
+    excs_an = []
+    for D in Ds_an:
+        n = D - 1
+        m = D // 2
+        k = n - m
+        b = mp.mpf(5) / (6 * mp.sqrt(n))
+        beta = mp.mpf(1) / (6 * mp.sqrt(n))
+        alpha = mp.mpf(1) / (30 * n)
+        d2 = 1 - k * b * b - m * (beta * beta + alpha * alpha)
+        d = mp.sqrt(d2)
+        nABC = (d + k * b + m * mp.sqrt(beta * beta + alpha * alpha)) ** 2 - 1
+        nAC = m * (m - 1) * alpha * alpha + m * (mp.sqrt(beta ** 4 + 4 * d2 * alpha * alpha) - beta * beta)
+        nAB = (k * b + m * beta) ** 2 - k * b * b - m * beta * beta + 2 * k * d * b + m * (mp.sqrt(alpha ** 4 + 4 * d2 * beta * beta) - alpha * alpha)
+        excs_an.append(float(nAC - hp_am_nAC(D, nAB, nABC)))
+    ax2.semilogx(Ds, excs, "o", color="#1b7837", markersize=5.8, zorder=4, label=r"Certified rational witnesses (Table 1B)")
+    ax2.semilogx(Ds_an, excs_an, "--", color="#1f4e79", linewidth=1.4, label=r"Analytic balanced sequence ($D \geq 5$)")
+    ax2.axhline(float((845 + 30 * mp.sqrt(13) - 540 * mp.sqrt(3)) / 3600), color="#c0392b", linestyle=":", linewidth=1.3,
+                label=r"Exact limit $\approx 0.004961$")
+    ax2.axhline(0.0, color="#666666", linestyle="--", linewidth=0.9)
     ax2.set_xlabel(r"Local Hilbert-space dimension $D$")
     ax2.set_ylabel(r"Absolute boundary violation $\mathcal{N}_{A|C} - \mathcal{N}_{A|C}^{\mathrm{AM}}$")
     ax2.set_title(r"(b) Dimension-persistent $\Theta(1)$ violation (balanced split)")
@@ -154,8 +172,8 @@ def make_fig2(out_dir: str, hp: dict):
     ax.axhline(1.0, color="#555555", linestyle="--", linewidth=1.0, label=r"Symmetric Allen-Meyer slope ($=1$)")
     ax.axvline(0.0, color="#222222", linestyle=":", linewidth=1.0)
     ax.set_xlabel(r"Slice offset $N_0 - (D - 2)$ in upper regime $(D-2, D-1)$")
-    ax.set_ylabel(r"Slope ratio $S_{\max}(D, N_0) / S_{\mathrm{AM}}(D, N_0)$")
-    ax.set_title(r"Symmetry-breaking boundary-slope phase transition beyond $N_0 = D - 2$")
+    ax.set_ylabel(r"Two-block slope ratio $S_{\max}^{(2)}(D, N_0) / S_{\mathrm{AM}}(D, N_0)$")
+    ax.set_title(r"Two-block boundary-slope advantage beyond $N_0 = D - 2$")
     ax.set_xlim(0.0, 0.85)
     ax.set_ylim(0.92, 40.0)
     ax.grid(True, which="both", alpha=0.25)
@@ -186,7 +204,7 @@ def make_fig3(out_dir: str, zf: dict, hp: dict):
             bulk_vals.append(float((nSum - nABC) / mp.sqrt(D - 1)))
 
     ax1.semilogx(Ds, bl_vals, "o-", color="#1f4e79", markersize=4.5, label=r"Boundary layer ($d=1/\sqrt{2}$)")
-    ax1.semilogx(Ds, bulk_vals, "s--", color="#d95f02", markersize=4.2, label=r"Fixed-bulk scaling ($d=2/\sqrt{D}$)")
+    ax1.semilogx(Ds, bulk_vals, "s--", color="#d95f02", markersize=4.2, label=r"Fixed-bulk scaling ($d=2/\sqrt{D},\, D \geq 5$)")
     ax1.axhline(float(mp.sqrt(2) - 1), color="#1b7837", linestyle=":", linewidth=1.4,
                 label=r"Sharp universal ceiling $\sqrt{2}-1$")
     ax1.set_xlabel(r"Local Hilbert-space dimension $D$")
@@ -211,7 +229,7 @@ def make_fig3(out_dir: str, zf: dict, hp: dict):
                 label=r"Generalized-$W$ ceiling $1/8 = 0.125$")
     ax2.set_xlabel(r"Local Hilbert-space dimension $D$")
     ax2.set_ylabel(r"$\max(\mathcal{N}_{A|B} + \mathcal{N}_{A|C}) - (D - 1)$")
-    ax2.set_title(r"(b) Dimension-dependence dichotomy: $D \times D \times D^2$ vs $W$-class")
+    ax2.set_title(r"(b) Isotropic ($D \times D \times D^2$) vs generalized-$W$ ($D \times D \times D$)")
     ax2.set_ylim(0.03, 0.175)
     ax2.grid(True, which="both", alpha=0.25)
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92)
